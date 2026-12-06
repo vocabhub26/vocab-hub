@@ -450,7 +450,7 @@
   .lbh-head{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:22px}
   .lbh-head h2{margin:6px 0 3px;font-size:clamp(22px,2.4vw,28px);letter-spacing:-.04em}
   .lbh-head .sub{margin:0}
-  .lbh-stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:880px;margin:0 auto}
+  .lbh-stack{display:flex;flex-direction:column;gap:12px;width:100%;max-width:980px;margin:0 auto}
   .lbh .lbx-me.lbh-me{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:12px 16px!important;margin:0;border:1px solid rgba(255,200,87,.28)!important;border-radius:16px!important;background:linear-gradient(90deg,rgba(255,200,87,.1),transparent 70%)!important;box-shadow:none!important;overflow:hidden}
   .lbh .lbx-me.lbh-me:before{display:none}
   .lbh .lbx-medal{width:50px;height:50px;border-radius:14px;box-shadow:0 6px 16px rgba(255,170,40,.28)}
@@ -472,12 +472,17 @@
   .lbh .lbx-bh h3{font-size:1rem}
   .lbh .lbx-refresh{padding:5px 11px}
   .lbh .lbx-list{gap:8px}
-  .lbh .lbx-row{grid-template-columns:30px 34px minmax(0,1fr) auto;gap:11px;padding:8px 14px;border:1px solid rgba(255,31,45,.55);border-radius:14px;background:rgba(127,127,127,.05);cursor:pointer}
-  .lbh .lbx-row:hover{transform:none;border-color:rgba(255,31,45,.9);background:rgba(255,31,45,.08)}
-  .lbh .lbx-row.me{border-color:rgba(255,31,45,.7);box-shadow:none;background:linear-gradient(90deg,rgba(255,200,87,.14),rgba(255,200,87,.02))}
+  .lbh .lbx-row{grid-template-columns:30px 34px minmax(0,1fr) auto;gap:11px;padding:10px 6px;cursor:pointer}
   .lbh .lbx-row .av{width:32px;height:32px;font-size:.78rem}
   .lbh .lbx-who b{font-size:.9rem}
   .lbh .lbx-rk.r1{color:var(--gold)}.lbh .lbx-rk.r2{color:var(--silver)}.lbh .lbx-rk.r3{color:var(--bronze)}
+  /* flat list: no card behind each name, only a divider between rows */
+  .lbx-list{gap:0}
+  .lbx-row,.lbh .lbx-row,.lbx-row.me,.lbh .lbx-row.me{background:none;border:0;border-bottom:1px solid var(--bd);border-radius:0;box-shadow:none;padding-left:6px;padding-right:6px}
+  .lbx-row:last-child{border-bottom:0}
+  .lbx-row:hover,.lbh .lbx-row:hover{transform:none;background:none;border-color:var(--bd)}
+  .lbx-row:last-child:hover{border-bottom:0}
+  .lbx-row:hover .lbx-who b{color:var(--ac2)}
   .lbh-foot{display:flex;justify-content:center;margin-top:6px}
   @media(max-width:900px){
    .lbh{margin-top:26px}

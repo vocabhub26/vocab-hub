@@ -1,23 +1,23 @@
-/* VocabHub service worker — v3.39-book-backdrops
+/* VocabHub service worker — v3.42-flat-leaderboard
    - Precaches the app shell so the app opens instantly and works offline.
    - Pages: network-first (new versions arrive automatically), cache fallback offline.
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.39-book-backdrops';
+const VERSION = 'v3.42-flat-leaderboard';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.39-book-backdrops',
+  'style.css?v=3.42-flat-leaderboard',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.31-cleanup',
+  'script.js?v=3.42-flat-leaderboard',
   'public-profile.js?v=3.01',
-  'leaderboard.js?v=3.32',
+  'leaderboard.js?v=3.42-flat-leaderboard',
   'iba-data.js',
   'hsc-data.js',
   'ckruet-data.js',
