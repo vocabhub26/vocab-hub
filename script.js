@@ -1288,6 +1288,7 @@ V.profile=()=>{
   <div class="pf2-top">
    <label class="pf2-avatar" title="${D.profilePhoto?'Change photo':'Add photo'}"><img id="profile-hero-avatar" src="${D.profilePhoto||'assets/icons/profile-placeholder.svg'}" onerror="this.onerror=null;this.src='assets/icons/profile-placeholder.svg'" alt="Profile photo"><span class="pf2-lv">LV ${l.i+1}</span><span class="pf2-cam" aria-hidden="true">📷</span><input type="file" accept="image/*" hidden onchange="uploadProfilePhoto(this.files[0])"></label>
    <div class="pf2-id"><h2 id="pf2-name">${esc(D.name||'Learner')}</h2><p id="pf2-meta" class="pf2-meta">${esc(metaLine||'Your personal vocabulary journey')}</p><blockquote id="pf2-bio" class="pf2-bio" ${D.bio?'':'hidden'}>${esc(D.bio||'')}</blockquote></div>
+   <div class="pf2-stats">${stats.map(x=>`<div><span aria-hidden="true">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
    <button type="button" id="pf2-edit-btn" class="btn pf2-edit-btn" aria-expanded="${PROF_EDIT_OPEN}" aria-controls="profile-details" onclick="openProfileEdit()">${PROF_EDIT_OPEN?'<i>✓</i> Done':'<i>✎</i> Edit profile'}</button>
   </div>
   <div id="profile-details" class="pf2-edit${PROF_EDIT_OPEN?' is-open':''}">
@@ -1304,7 +1305,6 @@ V.profile=()=>{
    <div class="pf2-edit-foot"><span>${hasAccount?'পরিবর্তন স্বয়ংক্রিয়ভাবে তোমার অ্যাকাউন্টে সেভ হয়।':'Guest হিসেবে তথ্য এই browser-এ থাকে; account তৈরি করলে যুক্ত হবে।'} ছবি সর্বোচ্চ ২ MB।</span>${D.profilePhoto?'<button type="button" class="btn pf2-remove" onclick="removeProfilePhoto()">Remove photo</button>':''}</div>
   </div>
   <div class="pf2-level"><div class="pf2-level-top"><b>Level ${l.i+1} · ${esc(l.name)}</b><span>${s.xp.toLocaleString()} XP${nextLevel?` · ${xpRemaining.toLocaleString()} to next level`:' · Max level'}</span></div><div class="profile-level-track"><i style="width:${Math.max(4,Math.min(100,l.pct||0))}%"></i></div></div>
-  <div class="pf2-stats">${stats.map(x=>`<div><span aria-hidden="true">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
   ${hasAccount?`<div class="pf2-acct"><span class="pf2-acct-dot ${accountUser.email_confirmed_at?'ok':''}"></span><span class="pf2-acct-mail">${esc(accountUser.email||'')}</span><small>${accountUser.email_confirmed_at?'Verified · synced across devices':'Verify your email to secure your account'}</small><button type="button" class="btn pf2-signout" onclick="VocabAuth.logout()">Sign out</button></div>`:''}
  </section>
  ${profileHub()}`
