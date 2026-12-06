@@ -1,5 +1,6 @@
 /* VocabHub Leaderboard — shared XP ranking powered by Supabase.
    Loads after script.js and supabase-auth.js.
+   v3.45: leaderboard standing chips sit beside the heading; responsive layout retained.
    v3.03: names and XP shown here come ONLY from the server (public.profiles). The server computes XP from
    sessions completed after the account was created (see supabase-leaderboard-xp.sql), so nothing on this
    page reads localStorage / guest data and pre-sign-up XP is never counted. */
@@ -21,7 +22,10 @@
   .lbx-medal b{display:block;font-size:2rem;line-height:1;font-weight:800}
   .lbx-me-main h2{margin:4px 0 2px;font-size:1.55rem;letter-spacing:-.01em}
   .lbx-me-main .lbx-sub{margin:0;color:var(--tx2);font-size:.86rem}
+  .lbx-me-top{display:flex;align-items:center;justify-content:space-between;gap:18px;min-width:0}
+  .lbx-me-copy{min-width:0;flex:1 1 auto}
   .lbx-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .lbx-me-top .lbx-chips{flex:0 0 auto;justify-content:flex-end;flex-wrap:nowrap;margin:0}
   .lbx-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;font-size:.74rem;font-weight:700;background:rgba(127,127,127,.12);border:1px solid var(--bd)}
   .lbx-chip.gold{color:var(--gold);background:rgba(255,200,87,.1);border-color:rgba(255,200,87,.3)}
   .lbx-prog{margin-top:14px;max-width:460px}
@@ -128,7 +132,9 @@
   .lbx-me:not(.lbh-me) .lbx-medal small{font-size:.66rem;letter-spacing:.22em;margin-bottom:2px;opacity:.75}
   .lbx-me:not(.lbh-me) .lbx-medal b{font-size:2.3rem;letter-spacing:-.02em}
   .lbx-me:not(.lbh-me) .lbx-me-main{min-width:0}
-  .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:170px}
+  .lbx-me:not(.lbh-me) .lbx-me-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-right:170px}
+  .lbx-me:not(.lbh-me) .lbx-me-copy{min-width:0;flex:1 1 auto}
+  .lbx-me:not(.lbh-me) .lbx-me-top .lbx-chips{flex:0 0 auto;justify-content:flex-end;flex-wrap:nowrap;gap:12px;margin:0}
   .lbx-me:not(.lbh-me) .eyebrow{display:block;color:#ff5a66;font-size:.84rem;font-weight:800;letter-spacing:.26em}
   .lbx-me:not(.lbh-me) .lbx-me-main h2{margin:14px 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:500;font-size:2.1rem;line-height:1.12;letter-spacing:0;color:var(--tx);overflow-wrap:anywhere}
   .lbx-me:not(.lbh-me) .lbx-sub{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:1.12rem;color:var(--tx2);opacity:.9}
@@ -142,6 +148,10 @@
   .lbx-me:not(.lbh-me) .lbx-xp{position:absolute;top:30px;right:34px;z-index:1;text-align:right}
   .lbx-me:not(.lbh-me) .lbx-xp b{font-size:3.1rem}
   .lbx-me:not(.lbh-me) .lbx-xp small{display:block;margin-top:8px;font-size:.82rem;letter-spacing:.22em}
+  @media(min-width:761px) and (max-width:1100px){
+   .lbx-me:not(.lbh-me) .lbx-me-top{align-items:flex-start;flex-wrap:wrap;gap:10px 16px}
+   .lbx-me:not(.lbh-me) .lbx-me-top .lbx-chips{justify-content:flex-start;flex-wrap:wrap}
+  }
   @media(max-width:760px){
    .lbx-me:not(.lbh-me){grid-template-columns:auto minmax(0,1fr);gap:14px 16px;padding:20px 18px!important;border-radius:24px;align-items:center}
    .lbx-me:not(.lbh-me) .lbx-medal{width:72px;height:72px;border-radius:22px}.lbx-me:not(.lbh-me) .lbx-medal small{font-size:.54rem}.lbx-me:not(.lbh-me) .lbx-medal b{font-size:1.6rem}
@@ -164,7 +174,9 @@
     .lbx-me:not(.lbh-me){position:relative!important;box-sizing:border-box;grid-template-columns:64px minmax(0,1fr)!important;gap:12px 14px!important;padding:18px 16px!important;align-items:center}
     .lbx-me:not(.lbh-me) .lbx-medal{grid-column:1;grid-row:1; width:60px;height:60px;border-radius:18px}
     .lbx-me:not(.lbh-me) .lbx-me-main{display:block!important;grid-column:2;grid-row:1;min-width:0}
-    .lbx-me:not(.lbh-me) .lbx-me-top{padding-right:78px!important;min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-me-top{display:block!important;padding-right:78px!important;min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-me-copy{min-width:0}
+    .lbx-me:not(.lbh-me) .lbx-me-top .lbx-chips{justify-content:flex-start!important;flex-wrap:wrap!important}
     .lbx-me:not(.lbh-me) .lbx-xp{position:absolute!important;top:16px!important;right:16px!important;display:block!important;text-align:right!important;white-space:nowrap}
     .lbx-me:not(.lbh-me) .lbx-xp b{font-size:clamp(1.35rem,5.5vw,1.8rem)!important;line-height:1!important}
     .lbx-me:not(.lbh-me) .lbx-xp small{display:block!important;font-size:.52rem!important;letter-spacing:.1em!important;margin-top:4px!important}
@@ -404,9 +416,8 @@
       : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>';
 
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
-      '<div class="lbx-me-main"><div class="lbx-me-top"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
-      '<p class="lbx-sub">' + standingSub + '</p></div>' +
-      '<div class="lbx-chips">' + chips + '</div>' + (user ? prog : '') +
+      '<div class="lbx-me-main"><div class="lbx-me-top"><div class="lbx-me-copy"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
+      '<p class="lbx-sub">' + standingSub + '</p></div><div class="lbx-chips">' + chips + '</div></div>' + (user ? prog : '') +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(myXP) + '</b><small>TOTAL XP</small></div></section>';
 
