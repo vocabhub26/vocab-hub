@@ -6757,3 +6757,32 @@ body{font-family:var(--font)}
 }
 @media(min-width:1600px){.pf2-kpi{gap:13px;padding:11px 26px}.pf2-kpi-ring{width:48px;height:48px}.pf2-kpi-ring .ic{width:22px;height:22px}.pf2-kpi-txt b{font-size:1.85rem}.pf2-kpi-txt small{font-size:.62rem}}
 @media(min-width:641px) and (max-width:1100px){.pf2-top .pf2-id{flex:1 1 0;min-width:0}.pf2-top .pf2-edit-btn{order:2}.pf2-top .pf2-kpis{order:3}}
+
+/* ===== v3.46 · Karnaphuli River port panorama behind the home Leaderboard =====
+   Neon-red line-art of the Karnaphuli, its cargo ships and the port quarter sits BEHIND the
+   "Leaderboard" block on the Home page — ships on one river, learners on one board.
+   Decoration only: pure CSS (no markup), z-index:-1, pointer-events:none. It is faintest under the heading
+   and fades out at every edge so rows, names and XP keep full contrast. */
+.lbh{position:relative;isolation:isolate}
+.lbh::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  inset:-14px 0 -10px;
+  background:url("assets/icons/karnaphuli-port.webp") center 58%/100% auto no-repeat;
+  opacity:.17;
+  -webkit-mask-image:radial-gradient(ellipse 82% 78% at 50% 56%,#000 40%,transparent 100%),linear-gradient(to bottom,rgba(0,0,0,.35) 0,rgba(0,0,0,.35) 16%,#000 52%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:radial-gradient(ellipse 82% 78% at 50% 56%,#000 40%,transparent 100%),linear-gradient(to bottom,rgba(0,0,0,.35) 0,rgba(0,0,0,.35) 16%,#000 52%,#000 100%);
+  mask-composite:intersect;
+}
+:root[data-t=paper] .lbh::before{opacity:.11}
+@media(max-width:800px){
+  .lbh::before{
+    inset:0;
+    background:url("assets/icons/karnaphuli-port-sm.webp") center bottom/150% auto no-repeat;
+    opacity:.15;
+    -webkit-mask-image:linear-gradient(to top,#000 0,#000 40%,transparent 100%);
+    mask-image:linear-gradient(to top,#000 0,#000 40%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  :root[data-t=paper] .lbh::before{opacity:.1}
+}

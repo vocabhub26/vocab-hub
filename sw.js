@@ -4,14 +4,14 @@
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.44-profile-kpi';
+const VERSION = 'v3.46-karnaphuli-port';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.44-profile-kpi',
+  'style.css?v=3.46-karnaphuli-port',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
@@ -44,6 +44,8 @@ const SHELL = [
   'assets/icons/chandanpura-mosque-sm.webp',
   'assets/icons/jamiyatul-falah-mosque.webp',
   'assets/icons/jamiyatul-falah-mosque-sm.webp',
+  'assets/icons/karnaphuli-port.webp',
+  'assets/icons/karnaphuli-port-sm.webp',
   'assets/institutions/du.jpg',
   'assets/institutions/iba.jpg',
   'assets/institutions/ckruet.jpg',
