@@ -6787,29 +6787,41 @@ body{font-family:var(--font)}
   :root[data-t=paper] .lbh::before{opacity:.1}
 }
 
-/* ===== v3.47 · Chattogram school facade behind the Vocabulary library page =====
-   Red-brick school building (neon-red line-art) rises at the top-right of the Library page, behind the
-   heading and the progress strip — a word bank housed in a school. Building sits on the right, so the title
-   on the left stays clear. Decoration only: pure CSS, z-index:-1, pointer-events:none, faded at every edge. */
-.v-lib{position:relative;isolation:isolate}
-.v-lib::before{
+/* ===== v3.48 · Heritage art placed in OPEN space (never under a card) =====
+   Library  → school facade sits inside the page heading, left of the WORDS tile (nothing is stacked over it).
+   Home     → Chittagong court building is the closing banner at the foot of the page, above the footer line.
+   Decoration only: pure CSS, pointer-events:none, soft edge fade. */
+.v-lib .page-heading{position:relative;isolation:isolate;min-height:170px;align-items:flex-start}
+.v-lib .page-heading::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
-  top:-6px;right:0;width:min(100%,780px);aspect-ratio:1100/482;
+  top:0;bottom:0;right:104px;aspect-ratio:1100/482;
   background:url("assets/icons/chittagong-school-facade.webp") center/100% 100% no-repeat;
-  opacity:.2;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 30%,#000 62%),linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);
+  opacity:.62;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(to bottom,#000 0,#000 70%,transparent 100%);
   -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 30%,#000 62%),linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(to bottom,#000 0,#000 70%,transparent 100%);
   mask-composite:intersect;
 }
-:root[data-t=paper] .v-lib::before{opacity:.13}
+:root[data-t=paper] .v-lib .page-heading::before{opacity:.4}
 @media(max-width:800px){
-  .v-lib::before{
-    width:100%;background-image:url("assets/icons/chittagong-school-facade-sm.webp");
-    opacity:.16;
-    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 100%);
-    mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 100%);
-    -webkit-mask-composite:source-over;mask-composite:add;
-  }
-  :root[data-t=paper] .v-lib::before{opacity:.11}
+  .v-lib .page-heading{min-height:150px}
+  .v-lib .page-heading::before{right:0;background-image:url("assets/icons/chittagong-school-facade-sm.webp");opacity:.34}
+  :root[data-t=paper] .v-lib .page-heading::before{opacity:.24}
+}
+
+.v-dash .footer-note{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;border-top:0;padding-top:0;margin-top:34px;position:relative;isolation:isolate}
+.v-dash .footer-note::before{
+  content:"";display:block;grid-column:1/-1;justify-self:center;width:min(100%,820px);aspect-ratio:1672/712;pointer-events:none;user-select:none;
+  background:url("assets/icons/chittagong-courthouse.webp") center bottom/100% 100% no-repeat;
+  opacity:.72;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 100%);
+  mask-composite:intersect;
+}
+.v-dash .footer-note span{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
+.v-dash .footer-note span:last-child{text-align:right}
+:root[data-t=paper] .v-dash .footer-note::before{opacity:.5}
+@media(max-width:800px){
+  .v-dash .footer-note::before{width:100%;background-image:url("assets/icons/chittagong-courthouse-sm.webp")}
 }
