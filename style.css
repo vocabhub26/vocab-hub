@@ -6787,41 +6787,56 @@ body{font-family:var(--font)}
   :root[data-t=paper] .lbh::before{opacity:.1}
 }
 
-/* ===== v3.48 · Heritage art placed in OPEN space (never under a card) =====
-   Library  → school facade sits inside the page heading, left of the WORDS tile (nothing is stacked over it).
-   Home     → Chittagong court building is the closing banner at the foot of the page, above the footer line.
-   Decoration only: pure CSS, pointer-events:none, soft edge fade. */
-.v-lib .page-heading{position:relative;isolation:isolate;min-height:170px;align-items:flex-start}
-.v-lib .page-heading::before{
+/* ===== v3.49 · Chattogram heritage — faint backdrops inside existing cards (same recipe as 3.38/3.39) =====
+   About → creator card: Chittagong College gate.  Achievements → summary card: court building.
+   Decoration only: no layout change, behind the content (z-index:-1), pointer-events:none, faded at the edges. */
+.v-about .creator-card:not(.powered-card),.v-achievements .ach-summary{position:relative;overflow:hidden;isolation:isolate}
+.v-about .creator-card:not(.powered-card)::before,.v-achievements .ach-summary::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
-  top:0;bottom:0;right:104px;aspect-ratio:1100/482;
-  background:url("assets/icons/chittagong-school-facade.webp") center/100% 100% no-repeat;
-  opacity:.62;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(to bottom,#000 0,#000 70%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 0,#000 34%),linear-gradient(to bottom,#000 0,#000 70%,transparent 100%);
-  mask-composite:intersect;
+  right:0;bottom:0;height:120%;aspect-ratio:1100/480;max-width:none;
+  background-repeat:no-repeat;background-size:100% 100%;opacity:.2;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
 }
-:root[data-t=paper] .v-lib .page-heading::before{opacity:.4}
+.v-about .creator-card:not(.powered-card)::before{background-image:url("assets/icons/chittagong-college-gate.webp");aspect-ratio:1672/823}
+.v-achievements .ach-summary::before{background-image:url("assets/icons/chittagong-courthouse.webp");aspect-ratio:1672/712;height:150%}
+:root[data-t=paper] .v-about .creator-card:not(.powered-card)::before,:root[data-t=paper] .v-achievements .ach-summary::before{opacity:.13}
 @media(max-width:800px){
-  .v-lib .page-heading{min-height:150px}
-  .v-lib .page-heading::before{right:0;background-image:url("assets/icons/chittagong-school-facade-sm.webp");opacity:.34}
-  :root[data-t=paper] .v-lib .page-heading::before{opacity:.24}
+  .v-about .creator-card:not(.powered-card)::before,.v-achievements .ach-summary::before{height:100%;width:100%;aspect-ratio:auto;background-size:100% auto;background-position:center bottom;opacity:.14;
+    -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
+  .v-about .creator-card:not(.powered-card)::before{background-image:url("assets/icons/chittagong-college-gate-sm.webp");aspect-ratio:auto}
+  .v-achievements .ach-summary::before{background-image:url("assets/icons/chittagong-courthouse-sm.webp")}
 }
 
-.v-dash .footer-note{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px;border-top:0;padding-top:0;margin-top:34px;position:relative;isolation:isolate}
-.v-dash .footer-note::before{
-  content:"";display:block;grid-column:1/-1;justify-self:center;width:min(100%,820px);aspect-ratio:1672/712;pointer-events:none;user-select:none;
-  background:url("assets/icons/chittagong-courthouse.webp") center bottom/100% 100% no-repeat;
-  opacity:.72;
-  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 100%);
-  -webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 14%,#000 100%);
-  mask-composite:intersect;
+/* ===== v3.50 · Chittagong University gate behind the About "Powered by" card (right side) =====
+   Same faint-backdrop recipe as the other cards: no layout change, behind the content, pointer-events:none, faded at the edges. */
+.v-about .powered-card{position:relative;overflow:hidden;isolation:isolate}
+.v-about .powered-card::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  right:0;bottom:0;height:150%;aspect-ratio:1672/839;max-width:none;
+  background:url("assets/icons/chittagong-university-gate.webp") center/100% 100% no-repeat;
+  opacity:.2;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
 }
-.v-dash .footer-note span{position:relative;margin-top:12px;padding-top:12px;border-top:1px solid var(--bd)}
-.v-dash .footer-note span:last-child{text-align:right}
-:root[data-t=paper] .v-dash .footer-note::before{opacity:.5}
+:root[data-t=paper] .v-about .powered-card::before{opacity:.13}
 @media(max-width:800px){
-  .v-dash .footer-note::before{width:100%;background-image:url("assets/icons/chittagong-courthouse-sm.webp")}
+  .v-about .powered-card::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/chittagong-university-gate-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
+    -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
+}
+
+/* ===== v3.51 · School building behind the Library progress card ("well known" bar) — faint, inside the card ===== */
+.v-lib .lib-progress{position:relative;overflow:hidden;isolation:isolate}
+.v-lib .lib-progress::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  right:0;bottom:0;height:260%;aspect-ratio:1100/480;max-width:none;
+  background:url("assets/icons/chittagong-school-facade.webp") center/100% 100% no-repeat;
+  opacity:.2;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0,#000 40%,transparent 100%);
+}
+:root[data-t=paper] .v-lib .lib-progress::before{opacity:.13}
+@media(max-width:800px){
+  .v-lib .lib-progress::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/chittagong-school-facade-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
+    -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
 }
