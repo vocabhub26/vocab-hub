@@ -6840,3 +6840,41 @@ body{font-family:var(--font)}
   .v-lib .lib-progress::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/chittagong-school-facade-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
     -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
 }
+
+/* ===== v3.52 · CKRUET page — border-only cards + CUET entrance backdrop (right side) =====
+   1) Every card on the CKRUET page (stats, controls, question cards) loses its card look — fill, shadow, blur —
+      and keeps only its border, so the page art shows through them.
+   2) CUET entrance line-art sits BEHIND the page on the right, same recipe as the other heritage backdrops:
+      transparent art, z-index:-1, pointer-events:none, faded toward the left and the bottom. No markup added. */
+.v-ckruet{position:relative;isolation:isolate}
+.v-ckruet::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  top:-6px;right:0;width:min(100%,980px);aspect-ratio:1100/683;max-width:100%;
+  background:url("assets/icons/cuet-entrance.webp") center/100% 100% no-repeat;
+  opacity:.36;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 42%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(270deg,#000 0,#000 42%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  mask-composite:intersect;
+}
+:root[data-t=paper] .v-ckruet::before{opacity:.22}
+#main .v-ckruet .card,
+:root[data-t=paper] #main .v-ckruet .card{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1px solid var(--bd)!important;
+}
+#main .v-ckruet .card::before,#main .v-ckruet .card::after{background:none!important;box-shadow:none!important}
+#main .v-ckruet .card:hover{box-shadow:none!important;border-color:rgba(255,31,45,.55)!important}
+@media(max-width:800px){
+  .v-ckruet::before{
+    top:0;width:100%;aspect-ratio:auto;height:min(300px,76vw);
+    background-image:url("assets/icons/cuet-entrance-sm.webp");background-size:100% auto;background-position:right top;
+    opacity:.26;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  :root[data-t=paper] .v-ckruet::before{opacity:.18}
+}
