@@ -1280,7 +1280,14 @@ V.profile=()=>{
  const showAuthPanel=A&&(!hasAccount||(A.isRecovery&&A.isRecovery()));
  const authPanel=showAuthPanel?A.renderPanel():(!A?'<section class="card vh-auth-card"><p>Connecting to your account…</p></section>':'');
  const metaLine=[D.institution,D.klass,D.location].filter(Boolean).join(' · ');
- const stats=[['🔥',s.streak,'Day streak'],['◈',learned.toLocaleString(),'Words explored'],['★',s.cnt.mastered.toLocaleString(),'Mastered'],['◎',acc+'%','Accuracy']];
+ const KPI_ICO={star:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.2l2.65 5.4 5.95.86-4.3 4.2 1.02 5.92L12 16.78l-5.32 2.8 1.02-5.92-4.3-4.2 5.95-.86z"/></svg>',target:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.6"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>'};
+ const kpiIco=k=>KPI_ICO[k]||ico(k);
+ const pct=(a,b)=>{const v=b>0?Math.min(100,a/b*100):0;return a>0?Math.max(5,Math.round(v)):0};
+ const stats=[
+  {ic:'flame',v:s.streak,l:'Day streak',c:'#ff8a3d',p:pct(s.streak,7),t:'This week: '+Math.min(s.streak,7)+' / 7 days'},
+  {ic:'lib',v:learned.toLocaleString(),l:'Words explored',c:'#f4c24d',p:pct(learned,W.length),t:learned+' of '+W.length+' words'},
+  {ic:'star',v:s.cnt.mastered.toLocaleString(),l:'Mastered',c:'#4fe0a0',p:pct(s.cnt.mastered,learned),t:s.cnt.mastered+' of '+learned+' explored words'},
+  {ic:'target',v:acc+'%',l:'Accuracy',c:'#5fb4ff',p:acc,t:'Overall answer accuracy'}];
  const field=(label,key,max,ph,val)=>`<label>${label}<input maxlength="${max}" value="${esc(val||'')}" placeholder="${ph}" onchange="saveProfileField('${key}',this.value)"></label>`;
  return `<div class="page-heading profile-page-heading"><div><span class="eyebrow">YOUR LEARNING SPACE</span><h1>My profile</h1></div></div>
  ${authPanel}
@@ -1288,7 +1295,7 @@ V.profile=()=>{
   <div class="pf2-top">
    <label class="pf2-avatar" title="${D.profilePhoto?'Change photo':'Add photo'}"><img id="profile-hero-avatar" src="${D.profilePhoto||'assets/icons/profile-placeholder.svg'}" onerror="this.onerror=null;this.src='assets/icons/profile-placeholder.svg'" alt="Profile photo"><span class="pf2-lv">LV ${l.i+1}</span><span class="pf2-cam" aria-hidden="true">📷</span><input type="file" accept="image/*" hidden onchange="uploadProfilePhoto(this.files[0])"></label>
    <div class="pf2-id"><h2 id="pf2-name">${esc(D.name||'Learner')}</h2><p id="pf2-meta" class="pf2-meta">${esc(metaLine||'Your personal vocabulary journey')}</p><blockquote id="pf2-bio" class="pf2-bio" ${D.bio?'':'hidden'}>${esc(D.bio||'')}</blockquote></div>
-   <div class="pf2-stats">${stats.map(x=>`<div><span aria-hidden="true">${x[0]}</span><b>${x[1]}</b><small>${x[2]}</small></div>`).join('')}</div>
+   <div class="pf2-kpis" role="list">${stats.map(x=>`<div class="pf2-kpi" role="listitem" title="${esc(x.t)}" style="--k:${x.c};--p:${x.p}%"><span class="pf2-kpi-ring">${kpiIco(x.ic)}</span><span class="pf2-kpi-txt"><b>${x.v}</b><small>${x.l}</small></span></div>`).join('')}</div>
    <button type="button" id="pf2-edit-btn" class="btn pf2-edit-btn" aria-expanded="${PROF_EDIT_OPEN}" aria-controls="profile-details" onclick="openProfileEdit()">${PROF_EDIT_OPEN?'<i>✓</i> Done':'<i>✎</i> Edit profile'}</button>
   </div>
   <div id="profile-details" class="pf2-edit${PROF_EDIT_OPEN?' is-open':''}">
