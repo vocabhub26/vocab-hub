@@ -6786,3 +6786,30 @@ body{font-family:var(--font)}
   }
   :root[data-t=paper] .lbh::before{opacity:.1}
 }
+
+/* ===== v3.47 · Chattogram school facade behind the Vocabulary library page =====
+   Red-brick school building (neon-red line-art) rises at the top-right of the Library page, behind the
+   heading and the progress strip — a word bank housed in a school. Building sits on the right, so the title
+   on the left stays clear. Decoration only: pure CSS, z-index:-1, pointer-events:none, faded at every edge. */
+.v-lib{position:relative;isolation:isolate}
+.v-lib::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  top:-6px;right:0;width:min(100%,780px);aspect-ratio:1100/482;
+  background:url("assets/icons/chittagong-school-facade.webp") center/100% 100% no-repeat;
+  opacity:.2;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 30%,#000 62%),linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.5) 30%,#000 62%),linear-gradient(to bottom,#000 0,#000 52%,transparent 100%);
+  mask-composite:intersect;
+}
+:root[data-t=paper] .v-lib::before{opacity:.13}
+@media(max-width:800px){
+  .v-lib::before{
+    width:100%;background-image:url("assets/icons/chittagong-school-facade-sm.webp");
+    opacity:.16;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 42%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  :root[data-t=paper] .v-lib::before{opacity:.11}
+}
