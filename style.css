@@ -6642,7 +6642,7 @@ body{font-family:var(--font)}
 .home-creator::before{
   content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
   right:0;bottom:0;height:135%;aspect-ratio:3/2;max-width:none;
-  background:url("assets/icons/crb-building.webp") center/100% 100% no-repeat;
+  background:url("assets/icons/chittagong-govt-high-school.webp") center/100% 100% no-repeat;
   opacity:.2;
   -webkit-mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
   mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
@@ -6651,7 +6651,7 @@ body{font-family:var(--font)}
 :root[data-t=paper] .home-creator::before{opacity:.14}
 @media(max-width:800px){
   .home-snap::before{height:60%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/kalurghat-bridge-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14}
-  .home-creator::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/crb-building-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
+  .home-creator::before{height:100%;width:100%;aspect-ratio:auto;background-image:url("assets/icons/chittagong-govt-high-school-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14;
     -webkit-mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%);mask-image:linear-gradient(to top,#000 0,#000 35%,transparent 100%)}
 }
 
@@ -7057,3 +7057,18 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   .analytics-hero small.an-streak{align-self:center}
 }
 @media (min-width:1101px){.an-top>.analytics-hero.card{margin:0;border-radius:16px}}
+
+/* ===== v3.58 · CRB building moved: now behind Exam history → Learning snapshot ===== */
+.v-history .hist-snapshot{position:relative;isolation:isolate}
+.v-history .hist-snapshot::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  right:0;top:-20px;height:300px;aspect-ratio:3/2;max-width:100%;
+  background:url("assets/icons/crb-building.webp") center/100% 100% no-repeat;opacity:.17;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
+  mask-image:linear-gradient(270deg,#000 0,#000 45%,transparent 100%);
+}
+:root[data-t=paper] .v-history .hist-snapshot::before{opacity:.1}
+@media(max-width:800px){
+  .v-history .hist-snapshot::before{top:0;height:260px;width:100%;aspect-ratio:auto;background-image:url("assets/icons/crb-building-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14}
+}
+:root:not([data-t=paper]) .home-creator::before{opacity:.3}
