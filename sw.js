@@ -4,18 +4,18 @@
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.60-admission-reset';
+const VERSION = 'v3.61-du-abcd-art';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.60-admission-reset',
+  'style.css?v=3.61-du-abcd-art',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.60-admission-reset',
+  'script.js?v=3.61-du-abcd-art',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.44-profile-kpi',
   'iba-data.js',
@@ -54,6 +54,8 @@ const SHELL = [
   'assets/icons/cuet-entrance.webp',
   'assets/icons/ctg-medical-college-entrance.webp',
   'assets/icons/ctg-medical-college-entrance-sm.webp',
+  'assets/icons/du-tsc-neon.webp',
+  'assets/icons/du-tsc-neon-sm.webp',
   'assets/icons/cuet-entrance-sm.webp',
   'assets/icons/chittagong-university-gate.webp',
   'assets/icons/chittagong-university-gate-sm.webp',

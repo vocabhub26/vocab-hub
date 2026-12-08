@@ -7113,3 +7113,46 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   }
   :root[data-t=paper] .adm-med::before{opacity:.18}
 }
+
+/* ===== v3.61 · Admission QB → ঢাকা বিশ্ববিদ্যালয় · A/B/C/D ইউনিট — DU TSC neon art (right side) + border-only cards =====
+   Same recipe as CKRUET · RUET / KUET / CUET (3.54) and Medical Admission (3.59), for BOTH views of this bank
+   (topic folders and the question list):
+   1) DU TSC line-art sits BEHIND the page on the right (transparent WebP, z-index:-1, pointer-events:none,
+      faded toward the left and the bottom so it blends into the background).
+   2) Every card inside (topic folders, question cards) loses fill, shadow and blur and keeps only its border. */
+.adm-du{position:relative;isolation:isolate}
+.adm-du::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
+  top:-6px;right:0;width:min(100%,980px);aspect-ratio:1400/524;max-width:100%;
+  background:url("assets/icons/du-tsc-neon.webp") center/100% 100% no-repeat;
+  opacity:.36;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 42%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(270deg,#000 0,#000 42%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  mask-composite:intersect;
+}
+:root[data-t=paper] .adm-du::before{opacity:.22}
+#main .adm-du .card,
+:root[data-t=paper] #main .adm-du .card,
+#main .adm-du .admission-folder-card,
+#main .adm-du .admission-folder-questions .admission-question{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1px solid var(--bd)!important;
+}
+#main .adm-du .card::before,#main .adm-du .card::after,
+#main .adm-du .admission-folder-card::before,#main .adm-du .admission-folder-card::after,
+#main .adm-du .admission-question::before,#main .adm-du .admission-question::after{background:none!important;box-shadow:none!important}
+#main .adm-du .card:hover,#main .adm-du .admission-folder-card:hover,#main .adm-du .admission-question:hover{box-shadow:none!important;border-color:rgba(255,31,45,.55)!important}
+@media(max-width:800px){
+  .adm-du::before{
+    top:0;width:100%;aspect-ratio:auto;height:min(260px,66vw);
+    background-image:url("assets/icons/du-tsc-neon-sm.webp");background-size:100% auto;background-position:right top;
+    opacity:.28;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  :root[data-t=paper] .adm-du::before{opacity:.18}
+}
