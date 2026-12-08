@@ -4,18 +4,18 @@
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.52-cuet-entrance';
+const VERSION = 'v3.54-ckruet-bank';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.52-cuet-entrance',
+  'style.css?v=3.54-ckruet-bank',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.44-profile-kpi',
+  'script.js?v=3.54-ckruet-bank',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.44-profile-kpi',
   'iba-data.js',
@@ -27,7 +27,6 @@ const SHELL = [
   'manifest.webmanifest',
   'assets/logo.png',
   'assets/hub-logo.png',
-  'assets/icons/favicon.png',
   'assets/icons/apple-touch-icon.png',
   'assets/icons/icon-192.png',
   'assets/icons/icon-512.png',
@@ -51,6 +50,8 @@ const SHELL = [
   'assets/icons/chittagong-courthouse.webp',
   'assets/icons/chittagong-courthouse-sm.webp',
   'assets/icons/cuet-entrance.webp',
+  'assets/icons/chittagong-medical-college.webp',
+  'assets/icons/chittagong-medical-college-sm.webp',
   'assets/icons/cuet-entrance-sm.webp',
   'assets/icons/chittagong-university-gate.webp',
   'assets/icons/chittagong-university-gate-sm.webp',
