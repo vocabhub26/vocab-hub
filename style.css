@@ -7072,3 +7072,44 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   .v-history .hist-snapshot::before{top:0;height:260px;width:100%;aspect-ratio:auto;background-image:url("assets/icons/crb-building-sm.webp");background-size:100% auto;background-position:center bottom;opacity:.14}
 }
 :root:not([data-t=paper]) .home-creator::before{opacity:.3}
+
+/* ===== v3.59 · Medical Admission — new Chittagong Medical College entrance art (right side) + border-only cards =====
+   Same recipe as CKRUET · RUET / KUET / CUET (3.54): transparent neon-red WebP BEHIND the page on the right
+   (z-index:-1, pointer-events:none), faded toward the left and the bottom so it blends into the background.
+   The wrapper .adm-med now covers every Medical view: topic folders, question list, practice/game and result.
+   Every card inside keeps ONLY its border (no fill, shadow, blur or glow); the 3.53 card rules above still apply. */
+.adm-med::before{
+  top:-6px;right:0;width:min(100%,780px);aspect-ratio:1/1;max-width:100%;
+  background:url("assets/icons/ctg-medical-college-entrance.webp") center/100% 100% no-repeat;
+  opacity:.36;
+  -webkit-mask-image:linear-gradient(270deg,#000 0,#000 46%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(270deg,#000 0,#000 46%,transparent 100%),linear-gradient(to bottom,#000 0,#000 58%,transparent 100%);
+  mask-composite:intersect;
+}
+:root[data-t=paper] .adm-med::before{opacity:.22}
+#main .adm-med .card,
+:root[data-t=paper] #main .adm-med .card,
+#main .adm-med .admission-folder-card,
+#main .adm-med .admission-folder-questions .admission-question,
+#main .adm-med .medical-quiz-card,
+#main .adm-med .medical-result{
+  background:transparent!important;background-image:none!important;
+  box-shadow:none!important;
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border:1px solid var(--bd)!important;
+}
+#main .adm-med .admission-folder-card::before,#main .adm-med .admission-folder-card::after,
+#main .adm-med .admission-question::before,#main .adm-med .admission-question::after{background:none!important;box-shadow:none!important}
+#main .adm-med .admission-folder-card:hover,#main .adm-med .admission-question:hover{box-shadow:none!important;border-color:rgba(255,31,45,.55)!important}
+@media(max-width:800px){
+  .adm-med::before{
+    top:0;width:100%;aspect-ratio:auto;height:min(340px,86vw);
+    background-image:url("assets/icons/ctg-medical-college-entrance-sm.webp");background-size:auto 100%;background-position:right top;
+    opacity:.26;
+    -webkit-mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
+    -webkit-mask-composite:source-over;mask-composite:add;
+  }
+  :root[data-t=paper] .adm-med::before{opacity:.18}
+}
