@@ -6957,3 +6957,36 @@ body{font-family:var(--font)}
   }
   :root[data-t=paper] .adm-ckr::before{opacity:.18}
 }
+
+/* ===== v3.55 · Mistakes (laptop/desktop): recovery card + Learning snapshot tiles on ONE row =====
+   Desktop only (>=1101px, same breakpoint as the 75% canvas). Mobile/tablet keep the stacked layout untouched.
+   Recovery card is compact (ring + title + counts + bar; the long hint line is hidden), snapshot head is hidden to save height. */
+@media (min-width:1101px){
+  .mist-top{display:grid;grid-template-columns:minmax(330px,.8fr) minmax(0,2.4fr);gap:14px;align-items:stretch;margin:0 0 16px}
+  .mist-top>.mist-rate{margin:0;padding:12px 16px;grid-template-columns:76px minmax(0,1fr);gap:14px;border-radius:16px;align-self:stretch}
+  .mist-top .mr-ring{width:76px}
+  .mist-top .mr-ring-core{inset:6px}
+  .mist-top .mr-ring-core strong{font-size:21px}
+  .mist-top .mr-ring-core strong small{font-size:10px}
+  .mist-top .mr-ring-core>span{font-size:6px;margin-top:2px}
+  .mist-top .mr-top{margin:0 0 5px;gap:8px}
+  .mist-top .mr-status{padding:3px 8px;font-size:8px}
+  .mist-top .mr-copy h2{font-size:14px;line-height:1.3;margin:0 0 6px}
+  .mist-top .mr-copy .micro{display:none}
+  .mist-top .mr-counts{margin:0 0 7px;gap:4px 14px;font-size:10px}
+  .mist-top .mr-bar{height:6px}
+  .mist-top>.mist-overview{margin:0;padding:0;min-width:0}
+  .mist-top .mist-overview .section-head{display:none}
+  .mist-top .mist-tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;height:100%}
+  .mist-top .mist-tile{border-radius:16px}
+  .mist-top .mist-tile .mst-stage{height:66px;min-height:66px}
+  .mist-top .mst-art{transform:scale(.8)}
+  .mist-top .mst-tag{top:7px;left:9px;font-size:7px}
+  .mist-top .mst-body{padding:8px 13px 10px}
+  .mist-top .mst-body .stat-icon{top:-14px;right:10px;width:27px;height:27px}
+  .mist-top .mst-body b{font-size:22px;margin:0 0 2px}
+  .mist-top .mist-tile .stat-label{font-size:11px}
+}
+@media (min-width:1101px) and (hover:hover){
+  .mist-top .mist-tile:hover .mst-art{transform:scale(.86)}
+}
