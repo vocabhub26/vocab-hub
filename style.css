@@ -6990,3 +6990,63 @@ body{font-family:var(--font)}
 @media (min-width:1101px) and (hover:hover){
   .mist-top .mist-tile:hover .mst-art{transform:scale(.86)}
 }
+
+/* ===== v3.56 · Analytics: XP hero + 8 metric tiles on ONE compact premium row (laptop/desktop) =====
+   Desktop only (>=1101px). Mobile/tablet keep the existing layout (.an-top is display:contents there).
+   >=1400px: [XP hero | 8 tiles] in a single row. 1101-1399px: slim XP bar, then the 8 tiles in one row. */
+.an-top{display:contents}
+.an-meter{display:none}
+main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes anMeter{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (min-width:1101px){
+  .an-top{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:stretch;margin:14px 0 6px}
+  .an-top>.analytics-hero.card{margin:0;padding:12px 18px;border-radius:16px;gap:14px;min-height:0;
+    border-color:color-mix(in srgb,var(--ac) 40%,var(--bd));
+    box-shadow:0 10px 28px color-mix(in srgb,var(--ac) 14%,transparent),inset 0 1px 0 rgba(255,255,255,.06)}
+  .an-top .analytics-hero .eyebrow{font-size:8px;margin:0 0 3px;letter-spacing:.16em}
+  .an-top .analytics-hero b{font-size:30px;line-height:1.05;letter-spacing:-.05em}
+  .an-top .analytics-hero b:after{content:"XP";font-size:10px;font-weight:800;letter-spacing:.14em;margin-left:6px;color:var(--ac2);vertical-align:.55em}
+  .an-top .analytics-hero small{display:block;font-size:10px;margin-top:3px;line-height:1.2}
+  .an-top .analytics-hero-mark{flex:none;width:42px;height:42px;border-radius:14px}
+  .an-top .analytics-hero-mark:after{border-radius:14px}
+  .an-top .analytics-hero-mark .an-ic,.an-top .analytics-hero-mark .ic{width:24px;height:24px}
+
+  .an-top .analytics-stats{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px;margin:0;width:auto}
+  .an-top .analytics-stats>.stat{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i v" "i l";
+    column-gap:10px;row-gap:2px;align-items:center;align-content:center;min-height:74px;padding:12px 12px 15px;border-radius:15px;overflow:hidden;
+    border-color:color-mix(in srgb,var(--c,var(--ac)) 24%,var(--bd));
+    background:radial-gradient(130% 150% at 0 0,color-mix(in srgb,var(--c,var(--ac)) 14%,transparent),transparent 60%),
+      linear-gradient(180deg,color-mix(in srgb,#fff 3%,var(--card)),var(--card));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.13)}
+  .an-top .analytics-stats>.stat:after{left:14px;right:14px;top:0;bottom:auto;width:auto;height:2px;border-radius:0 0 3px 3px;opacity:.9;
+    background:linear-gradient(90deg,transparent,var(--c,var(--ac)),transparent)}
+  .an-top .analytics-stats>.stat.hm-in:after{animation:none}
+  .an-top .analytics-stats>.stat:hover:after{transform:scaleX(1.1)}
+  .an-top .analytics-stats>.stat:hover,.an-top .analytics-stats>.stat:focus-within{transform:translate3d(0,-2px,0)}
+  .an-top .analytics-stats>.stat .stat-icon{grid-area:i;width:34px;height:34px;margin:0;border-radius:11px}
+  .an-top .analytics-stats>.stat .stat-icon .ic{width:20px;height:20px}
+  .an-top .analytics-stats>.stat b{grid-area:v;align-self:end;font-size:21px;line-height:1.05;margin:0;letter-spacing:-.045em;white-space:nowrap;overflow-wrap:normal}
+  .an-top .analytics-stats>.stat .stat-label{grid-area:l;align-self:start;font-size:10px;line-height:1.2;font-weight:700;letter-spacing:.01em}
+  .an-top .an-meter{display:block;position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:3px;overflow:hidden;
+    background:color-mix(in srgb,var(--c,var(--ac)) 16%,transparent)}
+  .an-top .an-meter:after{content:"";position:absolute;inset:0;width:var(--p,0%);border-radius:inherit;transform-origin:left center;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--ac)) 55%,transparent),var(--c,var(--ac)));
+    animation:anMeter .9s cubic-bezier(.2,.8,.2,1) .5s both}
+}
+@media (min-width:1400px){
+  .an-top{grid-template-columns:minmax(250px,290px) minmax(0,1fr)}
+}
+@media (min-width:1101px) and (max-width:1399px){
+  .an-top .analytics-stats>.stat{column-gap:8px;padding:11px 9px 15px}
+  .an-top .analytics-stats>.stat .stat-icon{width:30px;height:30px}
+  .an-top .analytics-stats>.stat b{font-size:19px}
+  .an-top .analytics-stats>.stat .stat-label{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){.an-top .an-meter:after{animation:none}}
+@media (min-width:1101px) and (max-width:1399px){
+  .an-top>.analytics-hero.card{padding:9px 18px}
+  .an-top>.analytics-hero.card>div:first-child{display:flex;flex-direction:row;align-items:baseline;gap:16px}
+  .an-top .analytics-hero .eyebrow{margin:0}
+  .an-top .analytics-hero small{margin:0}
+  .an-top .analytics-hero-mark{width:34px;height:34px;border-radius:11px}
+}
