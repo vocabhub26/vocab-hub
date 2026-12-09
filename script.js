@@ -1084,7 +1084,7 @@ function admissionCard(x,i){
  const photo=x.img?`<img class="adm-photo" src="${x.img}" alt="${esc(x.en)} — ${esc(x.name)}" loading="lazy" decoding="async" draggable="false" style="--op:${x.pos||'50% 50%'}" onerror="this.style.display='none'"><span class="adm-shade"></span><span class="adm-sweep"></span>`:PRC_ART.bcs();
  return `<article class="card arc-card adm-card${x.img?'':' adm-noimg'}${x.fit==='contain'?' adm-contain':''}" onclick="openAdmissionBank('${x.id}')"><div class="arc-stage adm-stage">${photo}<span class="adm-code">${esc(x.code||'')}</span><span class="adm-live"><i></i>QUESTION BANK</span><span class="adm-count"><b>${x.items.length}</b><small>QUESTIONS</small></span></div><div class="arc-body"><div class="arc-tags"><span class="arc-mode">${x.en}</span></div><h3>${x.name}</h3><p class="sub">${x.desc}</p><button type="button" class="arc-play" aria-label="Open ${esc(x.name)}">${ARC_PLAY}EXPLORE</button></div></article>`;
 }
-const admWrap=(bank,html)=>bank.id==='medical'?`<div class="adm-med">${html}</div>`:bank.id==='ckruet'?`<div class="adm-ckr">${html}</div>`:bank.id==='abcd'?`<div class="adm-du">${html}</div>`:html;
+const admWrap=(bank,html)=>bank.id==='medical'?`<div class="adm-med">${html}</div>`:bank.id==='ckruet'?`<div class="adm-ckr">${html}</div>`:bank.id==='abcd'?`<div class="adm-du">${html}</div>`:bank.id==='iba'?`<div class="adm-iba">${html}</div>`:html;
 V.admission=()=>{
  if(MEDICAL_RUN.started){
   const q=MEDICAL_RUN.questions[MEDICAL_RUN.index],done=MEDICAL_RUN.picked!==null,correct=done&&MEDICAL_RUN.picked===q.answer.letter;
