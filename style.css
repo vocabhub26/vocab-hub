@@ -7242,3 +7242,36 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   }
   :root[data-t=paper] .adm-bcs::before{opacity:.18}
 }
+
+/* ===== v3.64 · Analytics: "Learning overview" — 6 tiles on ONE premium row (same look as the 8 headline tiles) =====
+   Desktop/laptop only (>=1101px); mobile/tablet keep their existing grid. */
+@media (min-width:1101px){
+  .analytics-secondary{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px;margin:10px 0 6px;width:auto}
+  .analytics-secondary>.stat{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i v" "i l";
+    column-gap:10px;row-gap:2px;align-items:center;align-content:center;min-height:74px;padding:12px 12px 15px;border-radius:15px;overflow:hidden;text-align:left;
+    border-color:color-mix(in srgb,var(--c,var(--ac)) 24%,var(--bd));
+    background:radial-gradient(130% 150% at 0 0,color-mix(in srgb,var(--c,var(--ac)) 14%,transparent),transparent 60%),
+      linear-gradient(180deg,color-mix(in srgb,#fff 3%,var(--card)),var(--card));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.13)}
+  .analytics-secondary>.stat:after{left:14px;right:14px;top:0;bottom:auto;width:auto;height:2px;border-radius:0 0 3px 3px;opacity:.9;
+    background:linear-gradient(90deg,transparent,var(--c,var(--ac)),transparent)}
+  .analytics-secondary>.stat.hm-in:after{animation:none}
+  .analytics-secondary>.stat:hover:after{transform:scaleX(1.1)}
+  .analytics-secondary>.stat:hover,.analytics-secondary>.stat:focus-within{transform:translate3d(0,-2px,0)}
+  .analytics-secondary>.stat .stat-icon{grid-area:i;width:34px;height:34px;margin:0;border-radius:11px}
+  .analytics-secondary>.stat .stat-icon .ic{width:20px;height:20px}
+  .analytics-secondary>.stat b{grid-area:v;align-self:end;font-size:21px;line-height:1.05;margin:0;letter-spacing:-.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .analytics-secondary>.stat .stat-label{grid-area:l;align-self:start;font-size:10px;line-height:1.2;font-weight:700;letter-spacing:.01em}
+  .analytics-secondary .an-meter{display:block;position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:3px;overflow:hidden;
+    background:color-mix(in srgb,var(--c,var(--ac)) 16%,transparent)}
+  .analytics-secondary .an-meter:after{content:"";position:absolute;inset:0;width:var(--p,0%);border-radius:inherit;transform-origin:left center;
+    background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--ac)) 55%,transparent),var(--c,var(--ac)));
+    animation:anMeter .9s cubic-bezier(.2,.8,.2,1) .5s both}
+}
+@media (min-width:1101px) and (max-width:1399px){
+  .analytics-secondary>.stat{column-gap:8px;padding:11px 9px 15px}
+  .analytics-secondary>.stat .stat-icon{width:30px;height:30px}
+  .analytics-secondary>.stat b{font-size:17px}
+  .analytics-secondary>.stat .stat-label{font-size:9.5px}
+}
+@media (prefers-reduced-motion:reduce){.analytics-secondary .an-meter:after{animation:none}}
