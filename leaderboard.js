@@ -408,7 +408,7 @@
     }
     if (user) chips += '<span class="lbx-chip lvl">' + esc(L.name) + '</span>';
     const standingSub = !user ? 'Sign in to claim your place on the board.'
-      : rows.length ? 'Out of ' + rows.length + ' ranked learner' + (rows.length > 1 ? 's' : '') + '.'
+      : rows.length ? ''
       : 'Your XP is counted on the server for activity after you signed up.';
 
     const prog = L.next
@@ -417,7 +417,7 @@
 
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
       '<div class="lbx-me-main"><div class="lbx-me-top"><div class="lbx-me-copy"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
-      '<p class="lbx-sub">' + standingSub + '</p></div><div class="lbx-chips">' + chips + '</div></div>' + (user ? prog : '') +
+      (standingSub ? '<p class="lbx-sub">' + standingSub + '</p>' : '') + '</div><div class="lbx-chips">' + chips + '</div></div>' + (user ? prog : '') +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(myXP) + '</b><small>TOTAL XP</small></div></section>';
 
@@ -526,7 +526,7 @@
       sub = 'Sign in to earn XP and claim your place on the board.';
     } else if (idx >= 0) {
       rank = '<small>RANK</small><b>#' + (idx + 1) + '</b>';
-      sub = 'Out of ' + rows.length + ' ranked learner' + (rows.length > 1 ? 's' : '') + '.';
+      sub = '';
       if (idx > 0) {
         const ah = rows[idx - 1];
         chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ah.xp || 0) - xp + 1)) + ' XP to pass ' + esc(ah.display_name || 'Learner') + '</span>';
@@ -540,7 +540,7 @@
       ? '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>' + fmt(L.next - xp) + ' XP to next level</span></div><div class="lbx-bar"><i style="width:' + L.pct + '%"></i></div></div>'
       : '<div class="lbx-prog"><div class="lbx-prog-top"><span>Level progress</span><span>Max level reached</span></div><div class="lbx-bar"><i style="width:100%"></i></div></div>') : '';
     const me = '<a class="lbx-me lbh-me" href="#leaderboard" style="text-decoration:none;color:inherit"><div class="lbx-medal"><div>' + rank + '</div></div>' +
-      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(user ? myName : 'Join the leaderboard') + ' <small>' + sub + '</small></h2>' +
+      '<div class="lbx-me-main"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(user ? myName : 'Join the leaderboard') + (sub ? ' <small>' + sub + '</small>' : '') + '</h2>' +
       '<div class="lbx-chips">' + chips + '</div>' + prog + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(xp) + '</b><small>TOTAL XP</small></div></a>';
     let list;
