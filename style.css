@@ -7275,3 +7275,40 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   .analytics-secondary>.stat .stat-label{font-size:9.5px}
 }
 @media (prefers-reduced-motion:reduce){.analytics-secondary .an-meter:after{animation:none}}
+
+/* Profile card: glowing animated border (red → gold sweep) */
+@property --pf2-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.pf2:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+ background:conic-gradient(from var(--pf2-a),transparent 0deg,transparent 215deg,color-mix(in srgb,var(--ac) 85%,transparent) 275deg,var(--gold) 325deg,#fff 350deg,transparent 360deg);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+ filter:drop-shadow(0 0 5px color-mix(in srgb,var(--ac) 70%,transparent)) drop-shadow(0 0 12px color-mix(in srgb,var(--gold) 40%,transparent));
+ animation:pf2-spin 5.5s linear infinite}
+.pf2{animation:pf2-breathe 5.5s ease-in-out infinite}
+@keyframes pf2-spin{to{--pf2-a:360deg}}
+@keyframes pf2-breathe{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 54px rgba(0,0,0,.28),0 0 18px -6px color-mix(in srgb,var(--ac) 35%,transparent)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 22px 54px rgba(0,0,0,.28),0 0 34px -4px color-mix(in srgb,var(--ac) 55%,transparent)}}
+:root[data-t=paper] .pf2:after{filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ac) 45%,transparent))}
+@media (prefers-reduced-motion:reduce){.pf2,.pf2:after{animation:none}.pf2:after{--pf2-a:300deg}}
+
+/* Update 3.56 — profile "Quick look" cards on mobile: compact, equal-height pairs, no dead space */
+@media(max-width:700px){
+ .ph-grid{align-items:stretch;grid-auto-rows:1fr}
+ .ph-card{gap:8px;padding:12px}
+ .ph-head h3{font-size:15px}.ph-eyebrow{font-size:8px;line-height:1.25}
+ .ph-body{flex:1 1 auto;justify-content:center;gap:8px}
+ .ph-ring{width:76px;height:76px;flex-basis:76px}.ph-ring b{font-size:20px}
+ .ph-ach-body,.ph-mis-body{gap:8px}
+ .ph-badges,.ph-last,.ph-days,.ph-chips,.ph-foot p{display:none!important}
+ .ph-his .ph-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ph-his .ph-kpis>div:nth-child(3){display:none}
+ .ph-hchart{height:48px;gap:4px}.ph-line{height:48px}
+ .ph-next{padding:7px 8px}.ph-next>b{font-size:12px;line-height:1.25}
+ .ph-foot{padding-top:8px;margin-top:auto}
+}
+
+/* Update 3.57 — centred footer credit + Facebook links on About */
+.site-credit{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.site-credit .powered-badge{justify-content:center;text-align:center;margin-inline:auto}
+.site-credit .powered-badge>span{text-align:center}
+.creator-fb{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:9px 15px;border-radius:999px;border:1px solid color-mix(in srgb,#1877f2 55%,var(--bd));background:color-mix(in srgb,#1877f2 14%,transparent);color:var(--tx);font-size:12.5px;font-weight:700;text-decoration:none;transition:transform .2s,background .2s,box-shadow .2s}
+.creator-fb svg{color:#4a9bff;flex:none}
+.creator-fb:hover{transform:translateY(-2px);background:color-mix(in srgb,#1877f2 26%,transparent);box-shadow:0 8px 22px rgba(24,119,242,.25)}
+.creator-fb:focus-visible{outline:2px solid #4a9bff;outline-offset:3px}

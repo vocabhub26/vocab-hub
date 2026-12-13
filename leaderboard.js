@@ -320,6 +320,7 @@
   .lbm-t em{font-style:normal;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:linear-gradient(145deg,#3a3a44,#1d1d24)}
   .lbm-t.t1{border-color:rgba(255,200,87,.5)}.lbm-t.t1 em{background:linear-gradient(145deg,#ffc857,#ff9d2e);color:#2a1700}
   .lbm-t b{font-size:12px;font-variant-numeric:tabular-nums}
+  .lbm-t em{position:relative;overflow:hidden}.lbm-t em img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
   .lbm-go{font-size:13px;font-weight:800;color:var(--gold);white-space:nowrap}
   .lbm-sk{height:70px;border-radius:14px;background:linear-gradient(90deg,rgba(127,127,127,.1),rgba(127,127,127,.2),rgba(127,127,127,.1));background-size:200% 100%;animation:lbmSk 1.2s linear infinite}
   .lbm.compact{margin:14px 0}
@@ -347,7 +348,7 @@
     const meRow = user && LB.meFor === user.id ? (idx >= 0 ? rows[idx] : LB.me) : null;
     const xp = meRow ? Math.max(Number(meRow.xp) || 0, 0) : 0;
     const L = lvl(xp);
-    const top = rows.slice(0, 3).map((r, i) => '<span class="lbm-t t' + (i + 1) + '" title="' + esc(r.display_name || 'Learner') + '"><em>' + initials(r.display_name) + '</em><b>' + fmt(r.xp) + '</b></span>').join('');
+    const top = rows.slice(0, 3).map((r, i) => '<span class="lbm-t t' + (i + 1) + '" title="' + esc(r.display_name || 'Learner') + '"><em>' + initials(r.display_name) + avatar(r) + '</em><b>' + fmt(r.xp) + '</b></span>').join('');
     let rank, line, sub, pct;
     if (!user) {
       rank = '<small>RANK</small><b>—</b>';
@@ -440,7 +441,7 @@
         (rest.length ? '<div class="lbx-list">' + rest.map((r, k) => {
           const i = k + 3, mine = user && r.id === user.id;
           return '<div class="lbx-row' + (mine ? ' me' : '') + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')" style="--i:' + k + ';--w:' + Math.max(4, Math.round((r.xp || 0) / top * 100)) + '%">' +
-            '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av">' + initials(r.display_name) + '</span>' +
+            '<i class="fill"></i><span class="lbx-rk">' + (i + 1) + '</span><span class="av"><em>' + initials(r.display_name) + '</em>' + avatar(r) + '</span>' +
             '<span class="lbx-who"><b>' + esc(r.display_name || 'Learner') + (mine ? '<span class="you">YOU</span>' : '') + '</b><small>' + esc([r.institution, lvName(r.xp)].filter(Boolean).join(' · ')) + '</small></span>' +
             '<span class="lbx-pts">' + fmt(r.xp) + ' <small>XP</small></span></div>';
         }).join('') + '</div>' : '<div class="lbx-msg"><span>Everyone ranked so far is on the podium. Keep earning XP to join them.</span></div>') +
