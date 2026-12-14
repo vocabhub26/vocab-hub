@@ -402,7 +402,7 @@
         const ahead = rows[myIdx - 1];
         chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ahead.xp || 0) - (rows[myIdx].xp || 0) + 1)) + ' XP to pass ' + esc(ahead.display_name || 'Learner') + '</span>';
       } else {
-        chips += '<span class="lbx-chip gold">👑 You are leading the board</span>';
+        chips += '<span class="lbx-chip gold">👑 <span><span class="lbx-long">You are leading</span><span class="lbx-short">Leading</span> the board</span></span>';
       }
     } else if (user) {
       chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
@@ -501,6 +501,22 @@
    .lbh .lbx-me.lbh-me{grid-template-columns:auto minmax(0,1fr);padding:12px 14px!important}
    .lbh .lbx-xp{grid-column:1/-1;flex-direction:row;align-items:baseline;justify-content:flex-start;gap:8px}
    .lbh-foot .pbtn{width:100%}
+  }
+  /* v3.69: standing badges stay side by side on one line in mobile view */
+  .lbx-short{display:none}
+  @media(max-width:760px){
+    .lbx-long{display:none}.lbx-short{display:inline}
+    .lbx-me:not(.lbh-me) .lbx-xp{grid-column:auto!important;grid-row:auto!important}
+    .lbx-me:not(.lbh-me) .lbx-me-main,.lbx-me:not(.lbh-me) .lbx-me-top{display:contents!important}
+    .lbx-me:not(.lbh-me) .lbx-me-copy{grid-column:2;grid-row:1;padding-right:78px}
+    .lbx-me:not(.lbh-me) .lbx-me-top .lbx-chips{grid-column:1/-1;grid-row:2;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:8px!important;margin:2px 0 0!important}
+    .lbx-me:not(.lbh-me) .lbx-prog{grid-column:1/-1;grid-row:3;margin-top:2px!important}
+    .lbx-me:not(.lbh-me) .lbx-cta{grid-column:1/-1}
+    .lbh .lbx-chips{flex-wrap:nowrap;gap:5px}
+    .lbx-me .lbx-chips .lbx-chip{white-space:nowrap!important;min-width:0}
+    .lbh .lbx-chips .lbx-chip{padding:3px 8px;font-size:clamp(.6rem,2.8vw,.68rem)}
+    .lbx-me .lbx-chips .lbx-chip.gold{overflow:hidden}
+    .lbx-me .lbx-chip.gold>span{overflow:hidden;text-overflow:ellipsis}
   }`;
   document.head.appendChild(hcss);
 
@@ -531,7 +547,7 @@
       if (idx > 0) {
         const ah = rows[idx - 1];
         chips += '<span class="lbx-chip gold">⬆ ' + fmt(Math.max(1, (ah.xp || 0) - xp + 1)) + ' XP to pass ' + esc(ah.display_name || 'Learner') + '</span>';
-      } else chips += '<span class="lbx-chip gold">👑 You are leading the board</span>';
+      } else chips += '<span class="lbx-chip gold">👑 <span><span class="lbx-long">You are leading</span><span class="lbx-short">Leading</span> the board</span></span>';
     } else {
       sub = 'Keep practising to enter the top 100.';
       chips += '<span class="lbx-chip">Earn XP to enter the top 100</span>';
