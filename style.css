@@ -7487,3 +7487,31 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
  #main .analytics-mastery-columns .chart-bar-top,#main .analytics-mastery-columns .chart-bar-top b,#main .analytics-mastery-columns .difficulty-row b{font-size:11px}
  #main .analytics-mastery-columns .difficulty-row span,#main .analytics-mastery-columns .difficulty-row>small{font-size:10px}
 }
+
+/* v3.69: compact animated XP activity card */
+#main .chart-card.xpw{display:flex;flex-direction:column;gap:6px;min-height:0;padding:14px 14px 10px!important}
+.xpw-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.xpw-head small{display:block;font-size:9px;font-weight:800;letter-spacing:.14em;color:var(--tx2)}
+.xpw-head b{font-size:22px;line-height:1.15}
+.xpw-head em{font-style:normal;font-size:11px;color:var(--tx2)}
+.xpw-best{white-space:nowrap;font-size:10px;font-weight:800;padding:5px 10px;border-radius:99px;color:#ffc857;background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.3)}
+:root[data-t=paper] .xpw-best{color:#9a5b00}
+.xpw-plot{position:relative;flex:1 0 100px;min-height:100px}
+.xpw-draw{position:absolute;inset:0}
+.xpw-draw svg{display:block;width:100%;height:100%;overflow:visible}
+.xpw-line{stroke-width:3;stroke-linecap:round;filter:drop-shadow(0 4px 7px rgba(255,55,75,.55))}
+.xpw-pt{position:absolute;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;border-radius:50%;background:var(--card);border:2px solid #ff4a59;box-shadow:0 0 8px rgba(255,70,85,.6)}
+.xpw-pt.top{border-color:#ffc857;background:#ffc857}
+.xpw-pt b{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:800;color:var(--tx)}
+.xpw-pt.now:after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #ffc857;animation:xpwPulse 1.8s ease-out infinite}
+.xpw-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center;font-size:10px;font-weight:800;line-height:1.3}
+.xpw-days small{display:block;font-size:8px;font-weight:600;color:var(--tx2)}
+.xpw-days .now{color:#ff5a66}
+.xpw-wait .xpw-draw{clip-path:inset(-20% 100% -20% -3%)}
+.xpw-wait .xpw-pt{opacity:0}
+.xpw-go .xpw-draw{animation:xpwReveal 1.2s cubic-bezier(.4,0,.2,1) both}
+.xpw-go .xpw-pt{animation:xpwPop .4s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(.1s + var(--i)*.17s)}
+@keyframes xpwReveal{from{clip-path:inset(-20% 100% -20% -3%)}to{clip-path:inset(-20% -3% -20% -3%)}}
+@keyframes xpwPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+@keyframes xpwPulse{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.6)}}
+@media(prefers-reduced-motion:reduce){.xpw-pt.now:after{animation:none;opacity:0}}
