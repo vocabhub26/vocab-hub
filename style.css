@@ -7337,13 +7337,13 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   content:"";position:absolute;z-index:-1;pointer-events:none;user-select:none;
   inset:-10px -8px 0;
   background:url("assets/icons/classroom-neon.webp") center 14%/cover no-repeat;
-  opacity:.2;
+  opacity:.1;
   -webkit-mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 38%,transparent 100%);
   mask-image:radial-gradient(ellipse 85% 80% at 50% 45%,#000 38%,transparent 100%);
 }
-:root[data-t=paper] .v-leaderboard::before{opacity:.1}
+:root[data-t=paper] .v-leaderboard::before{opacity:.06}
 .v-leaderboard .card,.v-leaderboard .lbx-me,.v-leaderboard .lbx-board{background:none!important;border-color:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 .v-leaderboard .lbx-me:before{display:none}
 @media(max-width:800px){
-  .v-leaderboard::before{background-image:url("assets/icons/classroom-neon-sm.webp");background-position:center top;opacity:.17;inset:0}
+  .v-leaderboard::before{background-image:url("assets/icons/classroom-neon-sm.webp");background-position:center top;opacity:.09;inset:0}
 }

@@ -4,20 +4,20 @@
    - Static files: stale-while-revalidate.
    - vocabulary.json: network-first with cache fallback (script.js also embeds an offline copy).
    - Google Fonts: runtime cached. */
-const VERSION = 'v3.64-an-overview-row';
+const VERSION = 'v3.65-lb-backdrop';
 const SHELL_CACHE = 'vocabhub-shell-' + VERSION;
 const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.64-an-overview-row',
+  'style.css?v=3.65-lb-backdrop',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.64-an-overview-row',
+  'script.js?v=3.65-lb-backdrop',
   'public-profile.js?v=3.01',
-  'leaderboard.js?v=3.44-profile-kpi',
+  'leaderboard.js?v=3.65-lb-backdrop',
   'iba-data.js',
   'hsc-data.js',
   'ckruet-data.js',
