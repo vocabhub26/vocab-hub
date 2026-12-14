@@ -7443,3 +7443,47 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
     mask-image:linear-gradient(to bottom,#000 0,#000 38%,transparent 100%);
   }
 }
+
+/* v3.69: one-tap leaderboard button in the mobile top bar */
+.top-rank-link{display:none}
+@media(max-width:800px){
+ .topbar .top-rank-link{display:inline-flex;flex:0 0 auto;align-items:center;justify-content:center;width:34px;height:34px;border-radius:99px;color:#ffc857;background:rgba(255,200,87,.1);border:1px solid rgba(255,200,87,.34)}
+ .topbar .top-rank-link .ic{width:17px;height:17px}
+ .topbar .top-rank-link.is-current{background:rgba(255,200,87,.24)}
+ :root[data-t=paper] .topbar .top-rank-link{color:#9a5b00}
+}
+@media(max-width:390px){.topbar .top-rank-link{width:32px;height:32px}}
+
+/* v3.69: Analytics on mobile */
+/* blank calendar cells were picking up the generic .empty box and stretching the first week */
+#main .calendar-cell.empty{padding:0;margin:0;min-height:0;width:auto;height:auto;aspect-ratio:auto}
+@media(max-width:800px){
+ /* accuracy card uses the full width */
+ #main .analytics-columns>section>.analytics-highlight{align-self:stretch!important;width:100%}
+ /* laptop-style metric cards, two per row */
+ #main .analytics-stats,#main .analytics-secondary{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px;width:100%}
+ #main .analytics-stats>.stat,#main .analytics-secondary>.stat{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"i v" "i l";
+  column-gap:10px;row-gap:3px;align-items:center;align-content:center;text-align:left;min-width:0;min-height:74px;padding:12px 11px 15px;border-radius:15px;overflow:hidden;
+  border:1px solid color-mix(in srgb,var(--c,var(--ac)) 26%,var(--bd));
+  background:radial-gradient(130% 150% at 0 0,color-mix(in srgb,var(--c,var(--ac)) 15%,transparent),transparent 60%),linear-gradient(180deg,color-mix(in srgb,#fff 3%,var(--card)),var(--card));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 8px 20px rgba(0,0,0,.13)}
+ #main .analytics-stats>.stat:after,#main .analytics-secondary>.stat:after{left:14px;right:14px;top:0;bottom:auto;width:auto;height:2px;border-radius:0 0 3px 3px;opacity:.9;
+  background:linear-gradient(90deg,transparent,var(--c,var(--ac)),transparent)}
+ #main .analytics-stats>.stat .stat-icon,#main .analytics-secondary>.stat .stat-icon{grid-area:i;width:36px;height:36px;margin:0;border-radius:11px}
+ #main .analytics-stats>.stat .stat-icon .ic,#main .analytics-secondary>.stat .stat-icon .ic{width:20px;height:20px}
+ #main .analytics-stats>.stat b,#main .analytics-secondary>.stat b{grid-area:v;align-self:end;margin:0;font-size:20px;line-height:1.05;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+ #main .analytics-stats>.stat .stat-label,#main .analytics-secondary>.stat .stat-label{grid-area:l;align-self:start;text-align:left;font-size:10px;line-height:1.25;font-weight:700}
+ #main .analytics-stats .an-meter,#main .analytics-secondary .an-meter{display:block;position:absolute;left:12px;right:12px;bottom:7px;height:3px;border-radius:3px;overflow:hidden;background:color-mix(in srgb,var(--c,var(--ac)) 16%,transparent)}
+ #main .an-meter:after{content:"";position:absolute;inset:0;width:var(--p,0%);border-radius:inherit;background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--ac)) 55%,transparent),var(--c,var(--ac)))}
+ /* larger panels get the same finish */
+ #main .daily-study-card,#main .activity-calendar,#main .chart-card,#main .analytics-highlight,#main .analytics-mastery-columns>section>.card{
+  border:1px solid color-mix(in srgb,var(--ac) 24%,var(--bd));border-radius:18px;
+  background:radial-gradient(120% 90% at 0 0,color-mix(in srgb,var(--ac) 11%,transparent),transparent 58%),linear-gradient(180deg,color-mix(in srgb,#fff 3%,var(--card)),var(--card));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 12px 28px rgba(0,0,0,.2)}
+ /* mastery and difficulty: one per row so the text is readable */
+ #main .analytics-mastery-columns{grid-template-columns:minmax(0,1fr)!important;gap:16px}
+ #main .analytics-mastery-columns>section>h2{min-height:0;font-size:17px}
+ #main .analytics-mastery-columns>section>.card{min-height:0;padding:15px 14px}
+ #main .analytics-mastery-columns .chart-bar-top,#main .analytics-mastery-columns .chart-bar-top b,#main .analytics-mastery-columns .difficulty-row b{font-size:11px}
+ #main .analytics-mastery-columns .difficulty-row span,#main .analytics-mastery-columns .difficulty-row>small{font-size:10px}
+}

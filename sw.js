@@ -11,11 +11,11 @@ const RUNTIME_CACHE = 'vocabhub-runtime-' + VERSION;
 const SHELL = [
   './',
   'index.html',
-  'style.css?v=3.68-bg-medical',
+  'style.css?v=3.69-badges',
   'supabase-config.js',
   'supabase-auth.js?v=3.05',
   'cloud-data.js?v=3.02',
-  'script.js?v=3.68-bg-medical',
+  'script.js?v=3.69-badges',
   'public-profile.js?v=3.01',
   'leaderboard.js?v=3.69-badges',
   'iba-data.js',
