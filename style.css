@@ -7373,3 +7373,55 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
 .ah-bars i{display:block;width:100%;max-width:34px;height:calc(var(--h)*.72);min-height:3px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,var(--ac2),color-mix(in srgb,var(--ac) 55%,transparent))}
 .ah-bars small{font-size:9.5px;color:var(--tx2)}
 .ah-top>div:last-child{min-width:0}.ah-top>div:last-child small{display:block;margin-top:4px}
+
+/* ===== v3.67 · Analytics compact layout (desktop) ===== */
+.an-pair{display:block}
+@media(min-width:901px){
+  .an-pair{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:stretch;margin:16px 0 4px}
+  .an-pair>section{margin:0!important;display:flex;flex-direction:column;min-width:0}
+  .an-pair>section>.card{flex:1 1 auto}
+  .an-pair .section-head{margin-bottom:8px}.an-pair .section-head h2{margin:2px 0 0}
+
+  /* study-time bars: shorter */
+  .daily-study-card{padding:14px 16px}
+  .daily-study-summary{margin-bottom:8px;padding-bottom:10px}
+  .study-bar-rail{height:78px!important}
+  .daily-study-bars{gap:8px}
+
+  /* calendar: phone-sized, fits beside study time */
+  .activity-calendar{padding:14px 16px}
+  .calendar-summary{padding-bottom:10px;margin-bottom:10px}
+  .calendar-summary b{font-size:16px}
+  .calendar-weekdays,.calendar-grid{gap:4px}
+  .calendar-weekdays{margin-bottom:4px}
+  .calendar-weekdays span{padding:2px 0;font-size:8px}
+  .activity-calendar .calendar-cell{min-height:0;height:28px;aspect-ratio:auto;border-radius:8px}
+  .calendar-cell b{font-size:10px}
+  .calendar-cell i{display:none}
+  .calendar-foot{margin-top:8px}
+
+  /* XP chart | accuracy: fixed proportions so nothing floats left with dead space right */
+  .analytics-columns{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)!important;gap:18px;align-items:stretch}
+  .analytics-mastery-columns{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important}
+  .analytics-columns .card{padding:14px 16px}
+  .analytics-highlight{gap:12px}
+  .ah-bars{height:72px}
+  .difficulty-analytics .difficulty-row{padding-block:5px}
+}
+
+/* v3.67b — fixes after review */
+@media(min-width:901px){
+  .analytics-columns>section>.analytics-highlight{align-self:stretch!important;min-height:0!important;width:100%}
+  .analytics-columns>section>.chart-card{align-self:stretch}
+  .chart-card .chart-line,.chart-card svg{max-height:230px}
+  .chart-card{display:flex;flex-direction:column;justify-content:center}
+  .chart-card .data-note{margin-top:6px}
+  .calendar-grid{grid-auto-rows:28px}
+  .daily-study-card{display:flex;flex-direction:column}
+  .daily-study-bars{flex:1 1 auto;align-items:stretch}
+  .study-bar-rail{height:112px!important}
+  .ah-bars{height:96px}
+}
+@media(min-width:1101px){
+  .an-top .analytics-stats{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
