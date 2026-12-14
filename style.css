@@ -7312,3 +7312,14 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
 .creator-fb svg{color:#4a9bff;flex:none}
 .creator-fb:hover{transform:translateY(-2px);background:color-mix(in srgb,#1877f2 26%,transparent);box-shadow:0 8px 22px rgba(24,119,242,.25)}
 .creator-fb:focus-visible{outline:2px solid #4a9bff;outline-offset:3px}
+
+/* Update 3.59 — neat signature + Facebook button row */
+.creator-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 14px;margin-top:16px}
+.creator-actions .creator-signature,.creator-actions .creator-fb{margin:0}
+.creator-actions .creator-fb{padding:10px 16px}
+@media(max-width:800px){.creator-actions{justify-content:center;flex-direction:column;gap:12px}}
+
+/* Update 3.59 — hero river: dissolve softly on all four sides instead of ending in a hard edge */
+.cg-river{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%,#000 50%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to top,transparent 0,#000 30%,#000 50%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.hero2{padding-bottom:calc(22px + var(--cg-r))}
+.cg-sampan{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
