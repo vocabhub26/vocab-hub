@@ -7319,7 +7319,12 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
 .creator-actions .creator-fb{padding:10px 16px}
 @media(max-width:800px){.creator-actions{justify-content:center;flex-direction:column;gap:12px}}
 
-/* Update 3.59 — hero river: dissolve softly on all four sides instead of ending in a hard edge */
-.cg-river{-webkit-mask-image:linear-gradient(to top,transparent 0,#000 30%,#000 50%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(to top,transparent 0,#000 30%,#000 50%,transparent 100%),linear-gradient(to right,transparent 0,#000 12%,#000 88%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
-.hero2{padding-bottom:calc(22px + var(--cg-r))}
-.cg-sampan{-webkit-mask-image:linear-gradient(to bottom,#000 62%,transparent 100%);mask-image:linear-gradient(to bottom,#000 62%,transparent 100%)}
+/* Update 3.61 — desktop hero bridge: red water fades gradually into the page instead of a hard cut to black */
+@media(min-width:901px){
+  .hero2::before{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 26%,#000 55%),linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 92%,transparent 100%),linear-gradient(to left,transparent 0,#000 7%);
+    -webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.45) 26%,#000 55%),linear-gradient(to bottom,#000 0,#000 58%,rgba(0,0,0,.55) 78%,rgba(0,0,0,.18) 92%,transparent 100%),linear-gradient(to left,transparent 0,#000 7%);
+    mask-composite:intersect;
+  }
+}
