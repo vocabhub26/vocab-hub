@@ -7515,3 +7515,56 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
 @keyframes xpwPop{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
 @keyframes xpwPulse{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.6)}}
 @media(prefers-reduced-motion:reduce){.xpw-pt.now:after{animation:none;opacity:0}}
+
+/* ===== v3.73 · Achievements tab — compact, premium redesign =====
+   Scoped to .v-achievements only (the shared .ach-progress used by Analytics is untouched). UI only. */
+.v-achievements .ach-heading{margin-bottom:0}
+.v-achievements .ach-heading h1{font-size:clamp(21px,2.4vw,26px);margin-bottom:0}
+.v-achievements .ach-summary{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:10px 0 12px;border-radius:14px}
+.v-achievements .ach-summary-icon{width:36px;height:36px;border-radius:11px;flex:none}
+.v-achievements .ach-summary-icon .ic{width:19px;height:19px}
+.v-achievements .ach-summary-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.v-achievements .ach-summary-copy b{font-size:14px;line-height:1.2}
+.v-achievements .ach-summary-copy small{font-size:10px;color:var(--tx2)}
+.v-achievements .ach-summary-bar{height:4px;margin-top:5px;border-radius:99px;background:var(--bg2);overflow:hidden}
+.v-achievements .ach-summary-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--ac),var(--ac2))}
+.v-achievements .ach-summary-pct{flex:none;font-size:15px;font-weight:850;color:var(--ac2);font-variant-numeric:tabular-nums}
+.v-achievements .ach-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.v-achievements .ach-card{min-height:0;padding:12px;border-radius:14px;gap:10px;box-shadow:none;justify-content:space-between;transition:border-color .18s,background .18s}
+.v-achievements .ach-card:hover{transform:none;box-shadow:none;border-color:color-mix(in srgb,var(--ac) 38%,var(--bd))}
+.v-achievements .ach-card-main{display:flex;align-items:flex-start;gap:10px;min-width:0}
+.v-achievements .ach-icon-wrap{width:34px;height:34px;border-radius:10px;flex:none;box-shadow:none}
+.v-achievements .ach-icon-wrap .ic{width:17px;height:17px}
+.v-achievements .ach-card-body{margin:0;min-width:0;flex:1}
+.v-achievements .ach-card h3{font-size:13px;line-height:1.25;margin:0 0 3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v-achievements .ach-card-body p{font-size:10px;line-height:1.4;max-width:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em}
+.v-achievements .ach-card-foot{margin-top:0;display:flex;flex-direction:column;gap:6px}
+.v-achievements .ach-foot-row{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:18px}
+.v-achievements .ach-status{font-size:8px;letter-spacing:.08em;text-transform:uppercase;font-weight:850;padding:3px 7px;border-radius:99px;white-space:nowrap}
+.v-achievements .ach-count,.v-achievements .ach-earned{font-size:10px;font-weight:750;font-variant-numeric:tabular-nums;color:var(--tx2)}
+.v-achievements .ach-earned{display:inline;color:var(--tx2)}
+.v-achievements .ach-progress{height:4px}
+/* states */
+.v-achievements .is-unlocked{border-color:color-mix(in srgb,var(--ok) 30%,var(--bd));background:linear-gradient(145deg,color-mix(in srgb,var(--ok) 6%,var(--card)),var(--card) 70%)}
+.v-achievements .is-unlocked .ach-icon-wrap{color:var(--ok);background:color-mix(in srgb,var(--ok) 11%,var(--el));border-color:color-mix(in srgb,var(--ok) 28%,transparent)}
+.v-achievements .is-unlocked .ach-status{color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--bg2));border-color:color-mix(in srgb,var(--ok) 26%,var(--bd))}
+.v-achievements .is-progress{border-color:color-mix(in srgb,var(--ac) 30%,var(--bd))}
+.v-achievements .is-progress .ach-icon-wrap{color:var(--ac2);background:var(--glow);border-color:color-mix(in srgb,var(--ac) 32%,transparent)}
+.v-achievements .is-progress .ach-status{color:var(--ac2);background:color-mix(in srgb,var(--ac) 10%,var(--bg2));border-color:color-mix(in srgb,var(--ac) 28%,var(--bd))}
+.v-achievements .is-progress .ach-count{color:var(--tx)}
+.v-achievements .is-locked{background:var(--card);opacity:.82}
+.v-achievements .is-locked .ach-progress i{opacity:.5}
+@media(max-width:700px){
+  .v-achievements .ach-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .v-achievements .ach-card{padding:10px;border-radius:12px;gap:8px}
+  .v-achievements .ach-card-main{gap:8px}
+  .v-achievements .ach-icon-wrap{width:30px;height:30px;border-radius:9px}
+  .v-achievements .ach-icon-wrap .ic{width:15px;height:15px}
+  .v-achievements .ach-card h3{font-size:12px}
+  .v-achievements .ach-card-body p{font-size:9px}
+  .v-achievements .ach-status{font-size:7px;padding:3px 6px}
+  .v-achievements .ach-summary{padding:10px 12px;margin:8px 0 10px}
+  .v-achievements .ach-summary-icon{width:32px;height:32px}
+}
+@media(prefers-reduced-motion:reduce){.v-achievements .ach-card{transition:none}}
+.v-achievements .ach-progress,.v-achievements .ach-summary-bar{background:color-mix(in srgb,var(--tx) 10%,transparent)}
