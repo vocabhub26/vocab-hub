@@ -7794,3 +7794,24 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
  .revision-queue,.revision-queue .btn,.revision-step{transition:none!important}
  .revision-queue:hover{transform:none}
 }
+
+/* ===== v3.80 · Difficulty Journey fills every desktop row ===== */
+@media (min-width:1200px){
+  .level-journey-grid{
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    gap:12px;
+    align-items:stretch;
+  }
+  .level-journey-card{min-width:0;height:100%;}
+}
+@media (min-width:801px) and (max-width:1199px){
+  /* Three cards on row one; the remaining two expand evenly to fill row two. */
+  .level-journey-grid{
+    grid-template-columns:repeat(6,minmax(0,1fr))!important;
+    gap:10px;
+    align-items:stretch;
+  }
+  .level-journey-grid>.level-journey-card{grid-column:span 2;min-width:0;height:100%;}
+  .level-journey-grid>.level-journey-card:nth-last-child(2):nth-child(3n+1),
+  .level-journey-grid>.level-journey-card:last-child:nth-child(3n+2){grid-column:span 3;}
+}
