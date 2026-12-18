@@ -13,7 +13,7 @@ const SHELL = [
   'index.html',
   'style.css?v=3.77-feedback-admin',
   'supabase-config.js',
-  'supabase-auth.js?v=3.05',
+  'supabase-auth.js?v=3.77',
   'cloud-data.js?v=3.02',
   'script.js?v=3.77-feedback-admin',
   'public-profile.js?v=3.01',
