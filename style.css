@@ -7683,3 +7683,32 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
   .v-missions .mission-card-footer .btn{width:100%;font-size:9px}
 }
 @media(max-width:620px){.v-missions .mission-group-head{align-items:flex-start}.v-missions .mission-group-head>div{text-align:left}}
+
+/* ===== v3.76 · Missions — card states, progress & reward (scoped, UI only) ===== */
+.v-missions .mission-card{background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:14px!important;padding:13px 14px 13px 17px!important;overflow:hidden;transition:border-color .2s,background .2s;--stripe:var(--bd)}
+.v-missions .mission-card:after{top:0;bottom:0;left:0;right:auto;width:3px;height:auto;border-radius:0;opacity:1;background:var(--stripe)}
+.v-missions .mission-card.is-idle{opacity:1}
+.v-missions .mission-card.is-progress{--stripe:var(--ac2)}
+.v-missions .mission-card.is-ready{--stripe:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--card))!important;border-color:color-mix(in srgb,var(--ok) 40%,var(--bd))!important}
+.v-missions .mission-card.is-claimed{--stripe:color-mix(in srgb,var(--ok) 45%,transparent);opacity:1}
+.v-missions .mission-card.is-claimed h3,.v-missions .mission-card.is-claimed .mission-description{color:var(--tx2)}
+.v-missions .mission-card.is-claimed .mission-status:before{content:"\2713";width:auto;height:auto;background:none;font-size:10px;line-height:1}
+/* reward chip: tiered, state-aware */
+.v-missions .mission-reward{font-weight:800;font-variant-numeric:tabular-nums;background:var(--el);border:1px solid var(--bd);color:var(--tx2)}
+.v-missions .mission-card[data-tier=high] .mission-reward{color:var(--ac2);border-color:color-mix(in srgb,var(--ac) 40%,var(--bd))}
+.v-missions .mission-card.is-ready .mission-reward{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:color-mix(in srgb,var(--ok) 42%,var(--bd))}
+.v-missions .mission-card.is-claimed .mission-reward{opacity:.65}
+/* progress */
+.v-missions .mission-card .bar{height:6px;background:color-mix(in srgb,var(--tx) 10%,transparent)}
+.v-missions .mission-card .bar i{background:linear-gradient(90deg,var(--ac),var(--ac2));box-shadow:none}
+.v-missions .mission-card.is-ready .bar i{background:var(--ok)}
+.v-missions .mission-card.is-claimed .bar i{background:color-mix(in srgb,var(--ok) 55%,transparent);opacity:1}
+.v-missions .mission-card.is-idle .bar i{opacity:.5}
+.v-missions .mission-progress-label b{font-size:11px;font-weight:850}
+.v-missions .mission-card.is-progress .mission-progress-label b{color:var(--ac2)}
+.v-missions .mission-card.is-ready .mission-progress-label b{color:var(--ok)}
+/* claim button follows the "ready" colour */
+.v-missions .mission-card.is-ready .btn.pri{background:linear-gradient(135deg,var(--ok),color-mix(in srgb,var(--ok) 72%,#000));color:#04210f;border:0;box-shadow:0 6px 16px color-mix(in srgb,var(--ok) 26%,transparent)}
+:root[data-t=paper] .v-missions .mission-card.is-ready .btn.pri{color:#fff}
+@media(max-width:620px){.v-missions .mission-card{padding:10px 10px 10px 13px!important}}
+
