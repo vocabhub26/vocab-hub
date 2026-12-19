@@ -1165,21 +1165,82 @@ function missions(now=Date.now()){
   make('w2','Weekly','Practise on 4 different days','এই সপ্তাহে যেকোনো দিনে অন্তত ১টি completed session থাকলেই সেই দিনটি গণনা হবে।',activeWeekDays,4,50,weekKey,'active days')
  ].map(m=>({...m,complete:m.value>=m.target,pct:Math.min(100,Math.round(m.value/m.target*100)),displayValue:Math.min(m.value,m.target)}));
 }
+let MISSION_TAB='daily';
+function setMissionTab(tab){MISSION_TAB=tab==='weekly'?'weekly':'daily';render()}
+function missionTimeLeft(target){
+ const seconds=Math.max(0,Math.floor((target-Date.now())/1000));
+ const days=Math.floor(seconds/86400),hours=Math.floor(seconds%86400/3600),minutes=Math.floor(seconds%3600/60);
+ return (days?days+'d ':'')+String(hours).padStart(2,'0')+'h '+String(minutes).padStart(2,'0')+'m';
+}
+function missionClaimHistory(){
+ return (Array.isArray(D.ses)?D.ses:[]).filter(x=>x&&x.mode==='mission'&&Number(x.xp)>0&&Number.isFinite(Number(x.t))).sort((a,b)=>Number(b.t)-Number(a.t)).slice(0,5);
+}
 V.missions=()=>{
  const items=missions(),daily=items.filter(m=>m.period==='Daily'),weekly=items.filter(m=>m.period==='Weekly');
  const claimed=m=>!!(D.claims&&D.claims[m.id+m.key]);
- const complete=items.filter(m=>m.complete).length,ready=items.filter(m=>m.complete&&!claimed(m)).reduce((sum,m)=>sum+m.reward,0),earned=items.filter(claimed).reduce((sum,m)=>sum+m.reward,0);
- const today=new Date();today.setHours(0,0,0,0);const weekStart=new Date(today);weekStart.setDate(weekStart.getDate()-weekStart.getDay());const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+6);
- const dayLabel=today.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'}),weekLabel=weekStart.toLocaleDateString('en',{day:'numeric',month:'short'})+' – '+weekEnd.toLocaleDateString('en',{day:'numeric',month:'short'});
- const card=m=>{const wasClaimed=claimed(m),status=wasClaimed?'Reward claimed':m.complete?'Ready to claim':m.value>0?'In progress':'Not started',statusClass=wasClaimed?'is-claimed':m.complete?'is-ready':'',progressText=`${m.displayValue.toLocaleString()} / ${m.target.toLocaleString()} ${m.unit}`;return`<article class="card mission-card ${statusClass} ${!wasClaimed&&!m.complete?(m.value>0?'is-progress':'is-idle'):''}" data-tier="${m.reward>=50?'high':m.reward>=20?'mid':'low'}"><div class="mission-card-top"><span class="mission-status">${status}</span><span class="mission-reward">✦ ${m.reward} XP</span></div><h3>${m.title}</h3><p class="mission-description">${m.description}</p><div class="mission-progress-label"><span>${progressText}</span><b>${m.pct}%</b></div><div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}" aria-label="${m.title}: ${m.pct}% complete"><i style="width:${m.pct}%"></i></div><div class="mission-card-footer"><small>${m.complete?'':`আর ${Math.max(0,m.target-m.value).toLocaleString()} ${m.unit} বাকি।`}</small>${m.complete&&!wasClaimed?`<button class="btn pri" type="button" onclick="claim('${m.id}','${m.key}')">Claim +${m.reward} XP</button>`:wasClaimed?'<span class="mission-claimed-mark">✓ XP added</span>':''}</div></article>`};
- const group=(name,sub,reset,arr)=>`<section class="mission-group"><div class="mission-group-head"><div><span class="eyebrow">${name}</span><h2>${sub}</h2></div><span class="mission-reset">${reset}</span></div><div class="mission-list">${arr.map(card).join('')}</div></section>`;
- return`<div class="page-heading mission-heading"><div><span class="eyebrow">DAILY GOALS · WEEKLY MILESTONES</span><h1>Missions</h1></div></div>
- <section class="mission-summary-grid" aria-label="Mission summary"><article class="mission-summary-card"><span>OBJECTIVES COMPLETE</span><b>${complete}<small> / ${items.length}</small></b><p>Goals reached in this cycle</p></article><article class="mission-summary-card is-glow"><span>READY TO COLLECT</span><b>+${ready}<small> XP</small></b><p>${items.filter(m=>m.complete&&!claimed(m)).length} reward${items.filter(m=>m.complete&&!claimed(m)).length===1?'':'s'} waiting</p></article><article class="mission-summary-card"><span>REWARDS COLLECTED</span><b>+${earned}<small> XP</small></b><p>Claimed in the current cycle</p></article></section>
- <div class="mission-intro card"><div class="mission-intro-copy"><b>How missions work</b><p>Practice or finish a round to update your progress. Each mission shows its exact target, current count and reward. XP is added only when you press Claim.</p></div><div class="mission-rules"><span>Daily: resets at local midnight</span><span>Weekly: Sunday–Saturday</span><span>Only completed sessions count</span></div></div>
- ${group('DAILY MISSIONS',`Today · ${dayLabel}`,'Resets at 12:00 AM',daily)}
- ${group('WEEKLY MILESTONES',`This week · ${weekLabel}`,'Resets Sunday at 12:00 AM',weekly)}
- <p class="mission-footnote">Mission progress is calculated from the sessions saved to your account. A claimed reward is recorded once per day or week; changing tabs or refreshing the page does not reset it.</p>`;
+ const complete=items.filter(m=>m.complete).length;
+ const readyItems=items.filter(m=>m.complete&&!claimed(m));
+ const ready=readyItems.reduce((sum,m)=>sum+m.reward,0);
+ const earned=items.filter(claimed).reduce((sum,m)=>sum+m.reward,0);
+ const overallPct=items.length?Math.round(complete/items.length*100):0;
+ const today=new Date();today.setHours(0,0,0,0);
+ const nextMidnight=new Date(today);nextMidnight.setDate(nextMidnight.getDate()+1);
+ const weekStart=new Date(today);weekStart.setDate(weekStart.getDate()-weekStart.getDay());
+ const weekEnd=new Date(weekStart);weekEnd.setDate(weekEnd.getDate()+7);
+ const weekEndDisplay=new Date(weekEnd);weekEndDisplay.setDate(weekEndDisplay.getDate()-1);
+ const dayLabel=today.toLocaleDateString('en',{weekday:'long',day:'numeric',month:'short'});
+ const weekLabel=weekStart.toLocaleDateString('en',{day:'numeric',month:'short'})+' – '+weekEndDisplay.toLocaleDateString('en',{day:'numeric',month:'short'});
+ const sessions=(Array.isArray(D.ses)?D.ses:[]).filter(x=>x&&x.mode!=='mission'&&Number(x.n)>0&&Number.isFinite(Number(x.t)));
+ const weekSessions=sessions.filter(x=>Number(x.t)>=weekStart.getTime()&&Number(x.t)<weekEnd.getTime());
+ const activeDates=new Set(weekSessions.map(x=>dayOf(Number(x.t))));
+ const weekDays=Array.from({length:7},(_,i)=>{const date=new Date(weekStart);date.setDate(date.getDate()+i);const key=dayOf(date);return{date,key,active:activeDates.has(key),future:date>new Date(),today:key===dayOf(Date.now())}});
+ const activeWeekDays=activeDates.size;
+ const dailyPct=daily.length?Math.round(daily.filter(m=>m.complete).length/daily.length*100):0;
+ const weeklyPct=weekly.length?Math.round(weekly.filter(m=>m.complete).length/weekly.length*100):0;
+ const iconFor=m=>m.id==='d1'?'check':m.id==='d2'?'layers':m.id==='d3'?'target':m.id==='w1'?'trophy':'calendar-check';
+ const card=m=>{
+  const wasClaimed=claimed(m),status=wasClaimed?'Reward claimed':m.complete?'Ready to claim':m.value>0?'In progress':'Not started';
+  const state=wasClaimed?'is-claimed':m.complete?'is-ready':m.value>0?'is-progress':'is-idle';
+  const progressText=`${m.displayValue.toLocaleString()} / ${m.target.toLocaleString()} ${m.unit}`;
+  const remaining=Math.max(0,m.target-m.value);
+  return`<article class="card mission-card ${state}" data-tier="${m.reward>=50?'high':m.reward>=20?'mid':'low'}">
+   <div class="mission-card-top"><span class="mission-status">${status}</span><span class="mission-reward">${ico('spark')} ${m.reward} XP</span></div>
+   <div class="mission-card-title-row"><span class="mission-icon-wrap">${ico(iconFor(m))}</span><div><span class="mission-card-kicker">${m.period==='Daily'?'DAILY QUEST':'WEEKLY MILESTONE'}</span><h3>${esc(m.title)}</h3></div></div>
+   <p class="mission-description">${esc(m.description)}</p>
+   <div class="mission-progress-label"><span>${esc(progressText)}</span><b>${m.pct}%</b></div>
+   <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}" aria-label="${esc(m.title)}: ${m.pct}% complete"><i style="width:${m.pct}%"></i></div>
+   <div class="mission-card-footer">${m.complete?`<small>${wasClaimed?'এই সাইকেলের XP ইতোমধ্যে যোগ হয়েছে।':'লক্ষ্য পূরণ হয়েছে। Reward সংগ্রহ করুন।'}</small>`:`<small>আর ${remaining.toLocaleString()} ${esc(m.unit)} বাকি।</small>`}${m.complete&&!wasClaimed?`<button class="btn pri" type="button" onclick="claim('${m.id}','${m.key}')">${ico('spark')} Claim +${m.reward} XP</button>`:wasClaimed?'<span class="mission-claimed-mark">'+ico('check')+' XP added</span>':`<button class="btn mission-practice-btn" type="button" onclick="go('practice')">Practice ${ico('chev')}</button>`}</div>
+  </article>`;
+ };
+ const selected=MISSION_TAB==='weekly'?'weekly':'daily';
+ const activeItems=selected==='weekly'?weekly:daily;
+ const selectedPct=selected==='weekly'?weeklyPct:dailyPct;
+ const selectedSubtitle=selected==='weekly'?'Build a consistent study rhythm throughout the week.':'Small, focused sessions add up to real progress.';
+ const groupName=selected==='weekly'?'WEEKLY MILESTONES':'DAILY MISSIONS';
+ const groupTitle=selected==='weekly'?`This week · ${weekLabel}`:`Today · ${dayLabel}`;
+ const resetTarget=selected==='weekly'?weekEnd:nextMidnight;
+ const resetLabel=selected==='weekly'?'WEEK RESETS IN':'DAY RESETS IN';
+ const weekTrack=`<section class="mission-week-panel card"><div class="mission-week-head"><div><span class="eyebrow">YOUR WEEKLY JOURNEY</span><h2>Consistency, one day at a time</h2><p>এক দিনে অন্তত একটি completed learning session হলেই দিনটি active হিসেবে গণনা হবে।</p></div><div class="mission-week-count"><b>${activeWeekDays}<small>/ 4</small></b><span>ACTIVE DAYS</span></div></div><div class="mission-week-days">${weekDays.map((d,i)=>`<div class="mission-week-day ${d.active?'is-active':''} ${d.today?'is-today':''} ${d.future?'is-future':''}"><span>${d.date.toLocaleDateString('en',{weekday:'short'})}</span><b>${d.active?ico('check'):d.today?ico('daily'):String(d.date.getDate())}</b><small>${d.date.toLocaleDateString('en',{day:'numeric',month:'short'})}</small></div>`).join('')}</div><div class="mission-week-foot"><span>${activeWeekDays>=4?'Weekly activity goal reached':`${Math.max(0,4-activeWeekDays)} more active day${4-activeWeekDays===1?'':'s'} to reach this week's target`}</span><b>${Math.min(100,Math.round(activeWeekDays/4*100))}%</b></div><div class="mission-week-bar"><i style="width:${Math.min(100,Math.round(activeWeekDays/4*100))}%"></i></div></section>`;
+ const history=missionClaimHistory();
+ const historyHtml=`<section class="mission-history card"><div class="mission-history-head"><div><span class="eyebrow">YOUR REWARD ACTIVITY</span><h2>Recently collected</h2><p>তোমার সাম্প্রতিক Mission Reward-এর হিসাব।</p></div><span class="mission-history-icon">${ico('trophy')}</span></div>${history.length?`<div class="mission-history-list">${history.map(x=>`<div class="mission-history-row"><span class="mission-history-check">${ico('check')}</span><span class="mission-history-copy"><b>Mission reward collected</b><small>${new Date(Number(x.t)).toLocaleString('en',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}</small></span><strong>+${Number(x.xp)} XP</strong></div>`).join('')}</div>`:`<div class="mission-history-empty"><span>${ico('spark')}</span><b>No rewards collected yet</b><small>Complete a mission and claim its XP to see it here.</small></div>`}</section>`;
+ return`<div class="mission-center">
+  <section class="mission-hero card">
+   <div class="mission-hero-copy"><span class="mission-hero-eyebrow">VOCABHUB · MISSION CENTER</span><h1>Your learning journey.</h1><p>Every session moves you forward. Complete your quests, collect XP, and build a stronger learning habit.</p><div class="mission-hero-actions"><a href="#practice" class="mission-hero-cta">Start a practice session ${ico('chev')}</a><span class="mission-hero-date">${esc(dayLabel)}</span></div></div>
+   <div class="mission-hero-progress"><div class="mission-hero-ring" style="--mission-progress:${overallPct}%"><div><b>${overallPct}%</b><span>COMPLETE</span></div></div><div class="mission-hero-progress-copy"><b>${complete} of ${items.length} objectives</b><span>completed in the current cycles</span></div></div>
+   <div class="mission-hero-bottom"><div><span>${ico('daily')} DAILY PROGRESS</span><b>${daily.filter(m=>m.complete).length}/${daily.length}</b><small>objectives completed</small></div><div><span>${ico('daily')} WEEKLY PROGRESS</span><b>${weekly.filter(m=>m.complete).length}/${weekly.length}</b><small>milestones completed</small></div><div><span>${ico('history')} ${resetLabel}</span><b class="mission-countdown" data-target="${resetTarget.getTime()}">${missionTimeLeft(resetTarget)}</b><small>${selected==='weekly'?'Sunday · 12:00 AM':'Local midnight'}</small></div></div>
+  </section>
+  <section class="mission-summary-grid" aria-label="Mission summary"><article class="mission-summary-card"><span>${ico('achievements')} OBJECTIVES COMPLETE</span><b>${complete}<small> / ${items.length}</small></b><p>Goals reached in this cycle</p></article><article class="mission-summary-card is-glow"><span>${ico('trophy')} READY TO COLLECT</span><b>+${ready}<small> XP</small></b><p>${readyItems.length} reward${readyItems.length===1?'':'s'} waiting</p></article><article class="mission-summary-card"><span>${ico('trophy')} REWARDS COLLECTED</span><b>+${earned}<small> XP</small></b><p>Claimed in current cycles</p></article></section>
+  <section class="mission-quests-section"><div class="mission-section-heading"><div><span class="eyebrow">CHOOSE YOUR CHALLENGE</span><h2>Active quests</h2><p>${selectedSubtitle}</p></div><div class="mission-cycle-switch" role="tablist" aria-label="Mission period"><button type="button" role="tab" aria-selected="${selected==='daily'}" class="${selected==='daily'?'is-active':''}" onclick="setMissionTab('daily')">${ico('daily')} Daily <span>${daily.length}</span></button><button type="button" role="tab" aria-selected="${selected==='weekly'}" class="${selected==='weekly'?'is-active':''}" onclick="setMissionTab('weekly')">${ico('daily')} Weekly <span>${weekly.length}</span></button></div></div>
+   <div class="mission-cycle-progress"><div><span>${selected==='weekly'?'Weekly':'Daily'} completion</span><b>${selectedPct}%</b></div><div class="mission-cycle-bar"><i style="width:${selectedPct}%"></i></div></div>
+   <div class="mission-group"><div class="mission-group-head"><div><span class="eyebrow">${groupName}</span><h2>${groupTitle}</h2></div><span class="mission-reset" data-target="${resetTarget.getTime()}"><i></i>${resetLabel} · <b class="mission-reset-countdown">${missionTimeLeft(resetTarget)}</b></span></div><div class="mission-list">${activeItems.map(card).join('')}</div></div>
+  </section>
+  ${selected==='weekly'?weekTrack:''}
+  ${historyHtml}
+  <div class="mission-how card"><span class="mission-how-icon">${ico('spark')}</span><div><b>How missions work</b><p>Practice, quiz, game or revision sessions update your progress automatically. XP is added only when you claim a completed mission. Daily missions reset at your local midnight; weekly missions run Sunday through Saturday.</p></div></div>
+  <p class="mission-footnote">Mission progress is calculated from completed learning sessions saved to your account. A claimed reward is recorded once per day or week; changing tabs or refreshing the page does not reset it.</p>
+ </div>`;
 };
+if(!window.__vhMissionClock){window.__vhMissionClock=setInterval(()=>{document.querySelectorAll('.v-missions [data-target]').forEach(el=>{const target=Number(el.dataset.target);if(!Number.isFinite(target))return;const value=missionTimeLeft(target);if(el.classList.contains('mission-countdown'))el.textContent=value;const reset=el.querySelector('.mission-reset-countdown');if(reset)reset.textContent=value;});},30000)}
 function claim(id,k){const mission=missions().find(m=>m.id===id&&m.key===k);if(!mission||!mission.complete)return toast('মিশনের লক্ষ্য এখনো পূরণ হয়নি।');D.claims=D.claims||{};const key=id+k;if(D.claims[key])return;const y=window.scrollY;D.claims[key]=1;D.ses.push({t:Date.now(),mode:'mission',n:0,c:0,xp:mission.reward,ms:0,r:0});save();toast('+'+mission.reward+' XP');render();requestAnimationFrame(()=>window.scrollTo(0,y))}
 const ACH_META={
  'First Step':['spark','The journey begins','Complete your first learning session'],
