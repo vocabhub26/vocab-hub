@@ -7883,3 +7883,18 @@ main>.page-heading:has(+.an-top){animation:anRise .5s cubic-bezier(.2,.8,.2,1) b
 /* v3.82 fix — --gold was only defined inside the profile card; give the strip its own */
 .hist-kpis{--gold:#ffc857}
 :root[data-t=paper] .hist-kpis{--gold:#b87400}
+
+
+/* ===== v3.83 · Learning overview strip + same outer border on Exam history ===== */
+.kpi-frame{border-color:transparent;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 4px color-mix(in srgb,var(--gold) 6%,transparent),0 16px 38px rgba(0,0,0,.3)}
+.kpi-frame:after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+ background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 10%,transparent) 32%,color-mix(in srgb,var(--ac2) 14%,transparent) 62%,var(--ac2));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.hist-kpi .pf2-kpi-txt b.long{font-size:clamp(.95rem,1.3vw,1.25rem);white-space:normal;line-height:1.12;overflow-wrap:anywhere}
+.hist-kpi .pf2-kpi-ring .an-ic{overflow:visible}
+@media(max-width:900px){.hist-kpi .pf2-kpi-txt b.long{font-size:.9rem}}
+@media(max-width:560px){.an-kpis .hist-kpi .pf2-kpi-txt b.long{font-size:.78rem}}
+/* v3.83 — keep icon rings on one line when labels wrap (phones) */
+@media(max-width:900px){.an-kpis .hist-kpi{justify-content:flex-start}}
