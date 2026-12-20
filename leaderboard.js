@@ -224,8 +224,7 @@
         const mine = LB.rows.find(r => r.id === user.id);
         if (mine) LB.me = mine;
         else {
-          let m = await client.from('profiles').select('id,display_name,xp,institution').eq('id', user.id).maybeSingle();
-          if (m.error) m = await client.from('profiles').select('id,display_name,xp').eq('id', user.id).maybeSingle();
+          const m = await client.from('profiles').select('id,display_name,xp').eq('id', user.id).maybeSingle();
           if (!m.error && m.data) LB.me = m.data;
         }
       }
@@ -291,7 +290,7 @@
       return '<div class="lbx-pod ' + cls + '" role="button" tabindex="0" onclick="lbOpen(\'' + r.id + '\')" onkeydown="if(event.key===\'Enter\')lbOpen(\'' + r.id + '\')">' +
         '<div class="av"' + (r.avatar_url ? ' data-img' : '') + '>' + (i === 0 ? '<span class="crown">👑</span>' : '') + '<em>' + initials(r.display_name) + '</em>' + avatar(r) + '</div>' +
         '<div class="nm">' + esc(r.display_name || 'Learner') + (me ? '<span class="you">YOU</span>' : '') + '</div>' +
-        '<div class="lv inst">' + esc(String(r.institution || '').trim()) + '</div>' +
+        '<div class="lv">' + esc(lvName(r.xp)) + '</div>' +
         '<div class="px">' + fmt(r.xp) + ' <small>XP</small></div>' +
         '<div class="step">' + (i + 1) + '</div></div>';
     };
@@ -333,18 +332,6 @@
   @media(max-width:900px){.lbm{grid-template-columns:auto minmax(0,1fr);gap:12px;padding:12px 14px}.lbm-top,.lbm-go{display:none}.lbm-rank{width:54px;height:54px;border-radius:16px}.lbm-rank b{font-size:20px}.lbm-line{font-size:15px}.lbm-sub{font-size:12px}}
   @media(prefers-reduced-motion:reduce){.lbm,.lbm *,.lbm:before{animation:none!important}}`;
   document.head.appendChild(mcss);
-
-  /* ---- v3.84: college name under the top-3 names and on the Your Standing card ---- */
-  const icss = document.createElement('style');
-  icss.textContent = `
-  .lbx-pod .lv.inst{min-height:2.3em;max-width:100%;padding:0 4px;font-size:.7rem;line-height:1.15;font-weight:600;text-align:center;color:var(--tx2);
-   display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
-  .lbx-pod.p1 .lv.inst{font-size:.74rem}
-  .lbx-me .lbx-inst{display:block;margin-top:3px;max-width:100%;font-size:.76rem;line-height:1.3;font-weight:600;letter-spacing:.01em;color:var(--tx2);opacity:.85;
-   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  @media(max-width:760px){.lbx-pod .lv.inst{font-size:.6rem;min-height:2.4em}.lbx-pod.p1 .lv.inst{font-size:.64rem}.lbx-me .lbx-inst{font-size:.7rem}}
-  `;
-  document.head.appendChild(icss);
 
   window.lbMini = function (compact) {
     const A = auth();
@@ -431,7 +418,6 @@
 
     const me = '<section class="lbx-me card"><div class="lbx-medal"><div>' + rankBlock + '</div></div>' +
       '<div class="lbx-me-main"><div class="lbx-me-top"><div class="lbx-me-copy"><span class="eyebrow">YOUR STANDING</span><h2>' + esc(myName) + '</h2>' +
-      (user && meRow && String(meRow.institution || '').trim() ? '<span class="lbx-inst" title="' + esc(String(meRow.institution).trim()) + '">' + esc(String(meRow.institution).trim()) + '</span>' : '') +
       (standingSub ? '<p class="lbx-sub">' + standingSub + '</p>' : '') + '</div><div class="lbx-chips">' + chips + '</div></div>' + (user ? prog : '') +
       (user ? '' : '<a class="btn pri lbx-cta" href="#profile">Sign in or create an account ↗</a>') + '</div>' +
       '<div class="lbx-xp"><b>' + fmt(myXP) + '</b><small>TOTAL XP</small></div></section>';
